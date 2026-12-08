@@ -4,6 +4,7 @@ namespace App\Http\Controllers\Admin;
 
 use App\Http\Controllers\Controller;
 use App\Services\FirebaseService;
+use Carbon\Carbon;
 use Illuminate\Contracts\View\View;
 use Illuminate\Http\RedirectResponse;
 use Illuminate\Http\Request;
@@ -34,14 +35,21 @@ class AiKnowledgeController extends Controller
             'topic' => ['required', 'string', 'max:255'],
             'category' => ['required', 'string', 'max:100'],
             'content' => ['required', 'string', 'min:5'],
+            'event_date' => ['nullable', 'date_format:Y-m-d'],
+            'event_time' => ['nullable', 'string', 'max:100'],
+            'event_location' => ['nullable', 'string', 'max:180'],
         ]);
 
         $firebase->createKnowledgeDocument($validated);
 
         $this->triggerAiReindex($firebase);
 
+        $message = ! empty($validated['event_date'])
+            ? 'Dokumen pengetahuan & agenda tanggal '.$validated['event_date'].' berhasil disimpan, disinkronkan ke AI, dan tampil di kalender Beranda.'
+            : 'Dokumen pengetahuan baru berhasil disimpan ke Firestore dan disinkronkan ke AI.';
+
         return redirect()->route('admin.ai-knowledge.index')
-            ->with('success', 'Dokumen pengetahuan baru berhasil disimpan ke Firestore dan disinkronkan ke AI.');
+            ->with('success', $message);
     }
 
     /**
@@ -66,12 +74,31 @@ class AiKnowledgeController extends Controller
         $reindexUrl = str_replace('/api/chat', '/api/reindex', $pythonServiceUrl);
 
         try {
-            $docs = $firebase->getKnowledgeDocuments()->map(fn ($doc) => [
-                'id' => $doc->id,
-                'topic' => $doc->topic,
-                'category' => $doc->category,
-                'content' => $doc->content,
-            ])->values()->all();
+            $docs = $firebase->getKnowledgeDocuments()->map(function ($doc): array {
+                $content = (string) $doc->content;
+
+                if (! empty($doc->event_date)) {
+                    $formattedDate = Carbon::parse($doc->event_date)->locale('id')->translatedFormat('d F Y');
+                    $metaParts = ["Tanggal Agenda: {$formattedDate} ({$doc->event_date})"];
+
+                    if (! empty($doc->event_time)) {
+                        $metaParts[] = "Waktu: {$doc->event_time}";
+                    }
+
+                    if (! empty($doc->event_location)) {
+                        $metaParts[] = "Lokasi: {$doc->event_location}";
+                    }
+
+                    $content = '['.implode(' | ', $metaParts)."]\n".$content;
+                }
+
+                return [
+                    'id' => $doc->id,
+                    'topic' => $doc->topic,
+                    'category' => $doc->category,
+                    'content' => $content,
+                ];
+            })->values()->all();
 
             Http::timeout(5)->post($reindexUrl, [
                 'documents' => $docs,

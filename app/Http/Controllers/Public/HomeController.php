@@ -18,6 +18,7 @@ class HomeController extends Controller
         return view('public.home', [
             'latestNews' => $homeData['latestNews'],
             'featuredUmkm' => $homeData['featuredUmkm'],
+            'agendas' => $homeData['agendas'] ?? [],
         ]);
     }
 }

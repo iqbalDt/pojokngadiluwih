@@ -1,38 +1,7 @@
-import React, { useState } from 'react';
+import React, { useMemo, useState } from 'react';
 import { ChevronLeft, ChevronRight, Calendar as CalendarIcon, MapPin, Clock, ArrowRight } from 'lucide-react';
 
-const MONTHLY_AGENDAS = [
-    {
-        day: 5,
-        title: 'Posyandu Balita & Pemeriksaan Lansia',
-        time: '08.00 – 11.00 WIB',
-        location: 'Balai Dusun Ngadiluwih, Ngadiloyo & Kandang Sapi',
-        category: 'Kesehatan',
-    },
-    {
-        day: 12,
-        title: 'Musyawarah Dusun & Layanan Surat Terpadu',
-        time: '08.30 – 13.00 WIB',
-        location: 'Pendopo Balai Desa Ngadiluwih',
-        category: 'Pelayanan',
-    },
-    {
-        day: 20,
-        title: 'Kerja Bakti Lingkungan & Saluran Irigasi',
-        time: '07.00 – 10.00 WIB',
-        location: 'Seluruh Wilayah 3 Dusun Desa Ngadiluwih',
-        category: 'Gotong Royong',
-    },
-    {
-        day: 28,
-        title: 'Bazar & Pameran Produk UMKM Desa',
-        time: '09.00 – 16.00 WIB',
-        location: 'Halaman Balai Desa Ngadiluwih',
-        category: 'Ekonomi & UMKM',
-    },
-];
-
-export default function AgendaAndStatsSection({ routes = {} }) {
+export default function AgendaAndStatsSection({ agendas = [], routes = {} }) {
     const today = new Date();
     const todayDay = today.getDate();
     const todayMonth = today.getMonth();
@@ -41,10 +10,58 @@ export default function AgendaAndStatsSection({ routes = {} }) {
     const [viewDate, setViewDate] = useState(new Date());
     const [touchStartX, setTouchStartX] = useState(null);
 
-    // Pilih default agenda terdekat dari tanggal hari ini
-    const initialAgendaDay =
-        MONTHLY_AGENDAS.find((a) => a.day >= todayDay)?.day ?? MONTHLY_AGENDAS[0].day;
-    const [selectedDay, setSelectedDay] = useState(initialAgendaDay);
+    const year = viewDate.getFullYear();
+    const month = viewDate.getMonth();
+    const monthNumber = month + 1 < 10 ? `0${month + 1}` : `${month + 1}`;
+    const currentMonthPrefix = `${year}-${monthNumber}-`;
+
+    const monthAgendas = useMemo(() => {
+        return (Array.isArray(agendas) ? agendas : [])
+            .filter((item) => typeof item?.date === 'string' && item.date.startsWith(currentMonthPrefix))
+            .map((item) => {
+                const dayNum = parseInt(item.date.slice(8, 10), 10);
+                return {
+                    id: item.id || `agenda-${item.date}-${item.title}`,
+                    day: dayNum,
+                    title: item.title || 'Agenda Desa',
+                    description: item.description || '',
+                    time: item.time || 'Sesuai jadwal kegiatan',
+                    location: item.location || 'Desa Ngadiluwih',
+                    category: item.category || 'Agenda & Kegiatan',
+                };
+            })
+            .filter((item) => !Number.isNaN(item.day) && item.day >= 1 && item.day <= 31)
+            .sort((a, b) => a.day - b.day);
+    }, [agendas, currentMonthPrefix]);
+
+    const agendaByDay = useMemo(() => {
+        const map = new Map();
+        monthAgendas.forEach((item) => {
+            if (!map.has(item.day)) {
+                map.set(item.day, []);
+            }
+            map.get(item.day).push(item);
+        });
+        return map;
+    }, [monthAgendas]);
+
+    const defaultDayForView = useMemo(() => {
+        if (monthAgendas.length === 0) return null;
+        if (year === todayYear && month === todayMonth) {
+            const upcoming = monthAgendas.find((a) => a.day >= todayDay);
+            if (upcoming) return upcoming.day;
+        }
+        return monthAgendas[0].day;
+    }, [monthAgendas, year, month, todayYear, todayMonth, todayDay]);
+
+    const [selectedDay, setSelectedDay] = useState(defaultDayForView);
+
+    const effectiveSelectedDay = selectedDay !== null && agendaByDay.has(selectedDay)
+        ? selectedDay
+        : defaultDayForView;
+    const selectedDayAgendas = effectiveSelectedDay !== null
+        ? (agendaByDay.get(effectiveSelectedDay) || [])
+        : [];
 
     const monthNames = [
         'Januari', 'Februari', 'Maret', 'April', 'Mei', 'Juni',
@@ -74,16 +91,9 @@ export default function AgendaAndStatsSection({ routes = {} }) {
         setTouchStartX(null);
     };
 
-    const year = viewDate.getFullYear();
-    const month = viewDate.getMonth();
-    const monthNumber = month + 1 < 10 ? `0${month + 1}` : `${month + 1}`;
-
     const firstDayIndex = (new Date(year, month, 1).getDay() + 6) % 7;
     const daysInMonth = new Date(year, month + 1, 0).getDate();
     const daysInPrevMonth = new Date(year, month, 0).getDate();
-
-    const agendaByDay = new Map(MONTHLY_AGENDAS.map((item) => [item.day, item]));
-    const selectedAgenda = agendaByDay.get(selectedDay) || MONTHLY_AGENDAS[0];
 
     const calendarCells = [];
 
@@ -92,7 +102,7 @@ export default function AgendaAndStatsSection({ routes = {} }) {
             day: daysInPrevMonth - i,
             currentMonth: false,
             isToday: false,
-            agenda: null,
+            agendas: [],
             key: `prev-${i}`,
         });
     }
@@ -103,7 +113,7 @@ export default function AgendaAndStatsSection({ routes = {} }) {
             day: i,
             currentMonth: true,
             isToday: isCurrentToday,
-            agenda: agendaByDay.get(i) || null,
+            agendas: agendaByDay.get(i) || [],
             key: `curr-${i}`,
         });
     }
@@ -115,7 +125,7 @@ export default function AgendaAndStatsSection({ routes = {} }) {
             day: i,
             currentMonth: false,
             isToday: false,
-            agenda: null,
+            agendas: [],
             key: `next-${i}`,
         });
     }
@@ -189,8 +199,8 @@ export default function AgendaAndStatsSection({ routes = {} }) {
 
                                 {calendarCells.map((cell, cellIdx) => {
                                     const isSunday = cellIdx % 7 === 6;
-                                    const hasAgenda = Boolean(cell.agenda);
-                                    const isSelected = cell.currentMonth && hasAgenda && cell.day === selectedDay;
+                                    const hasAgenda = cell.agendas.length > 0;
+                                    const isSelected = cell.currentMonth && hasAgenda && cell.day === effectiveSelectedDay;
 
                                     let cellStyle = 'text-[#2A1307]';
                                     if (!cell.currentMonth) {
@@ -209,7 +219,7 @@ export default function AgendaAndStatsSection({ routes = {} }) {
                                             type="button"
                                             disabled={!cell.currentMonth || !hasAgenda}
                                             onClick={() => hasAgenda && setSelectedDay(cell.day)}
-                                            title={cell.agenda ? `${cell.agenda.title} (${cell.agenda.time})` : undefined}
+                                            title={hasAgenda ? cell.agendas.map((a) => `${a.title} (${a.time})`).join(' • ') : undefined}
                                             className={`relative py-2 text-xs sm:text-sm font-medium rounded-xl flex items-center justify-center transition select-none ${cellStyle} ${
                                                 hasAgenda ? 'cursor-pointer' : 'cursor-default'
                                             } ${
@@ -237,61 +247,81 @@ export default function AgendaAndStatsSection({ routes = {} }) {
                         </div>
 
                         {/* Detail Agenda Terpilih + Daftar Ringkas Agenda */}
-                        <div className="space-y-3">
-                            <div className="bg-[#FAF4ED] border border-[#E2D0BC] rounded-2xl p-4 sm:p-5 space-y-2">
-                                <div className="flex items-center justify-between gap-2">
-                                    <span className="px-2.5 py-0.5 rounded-full bg-[#BD6E37] text-white font-sans text-[11px] font-semibold">
-                                        {selectedAgenda.category}
-                                    </span>
-                                    <span className="font-sans text-xs font-bold text-[#38190C]">
-                                        {selectedAgenda.day < 10 ? `0${selectedAgenda.day}` : selectedAgenda.day}/{monthNumber}/{year}
-                                    </span>
+                        {monthAgendas.length > 0 ? (
+                            <div className="space-y-3">
+                                <div className="space-y-2.5">
+                                    {selectedDayAgendas.map((item) => (
+                                        <div key={item.id} className="bg-[#FAF4ED] border border-[#E2D0BC] rounded-2xl p-4 sm:p-5 space-y-2">
+                                            <div className="flex items-center justify-between gap-2">
+                                                <span className="px-2.5 py-0.5 rounded-full bg-[#BD6E37] text-white font-sans text-[11px] font-semibold">
+                                                    {item.category}
+                                                </span>
+                                                <span className="font-sans text-xs font-bold text-[#38190C]">
+                                                    {item.day < 10 ? `0${item.day}` : item.day}/{monthNumber}/{year}
+                                                </span>
+                                            </div>
+                                            <h3 className="font-serif text-base sm:text-lg font-bold text-[#2A1307] leading-snug">
+                                                {item.title}
+                                            </h3>
+                                            {item.description && (
+                                                <p className="font-sans text-xs text-[#5C4233] leading-relaxed line-clamp-2">
+                                                    {item.description}
+                                                </p>
+                                            )}
+                                            <div className="flex flex-wrap items-center gap-x-4 gap-y-1 text-xs font-sans text-[#4E3120]">
+                                                <span className="inline-flex items-center gap-1.5">
+                                                    <Clock className="w-3.5 h-3.5 text-[#BD6E37]" />
+                                                    {item.time}
+                                                </span>
+                                                <span className="inline-flex items-center gap-1.5">
+                                                    <MapPin className="w-3.5 h-3.5 text-[#BD6E37]" />
+                                                    {item.location}
+                                                </span>
+                                            </div>
+                                        </div>
+                                    ))}
                                 </div>
-                                <h3 className="font-serif text-base sm:text-lg font-bold text-[#2A1307] leading-snug">
-                                    {selectedAgenda.title}
-                                </h3>
-                                <div className="flex flex-wrap items-center gap-x-4 gap-y-1 text-xs font-sans text-[#4E3120]">
-                                    <span className="inline-flex items-center gap-1.5">
-                                        <Clock className="w-3.5 h-3.5 text-[#BD6E37]" />
-                                        {selectedAgenda.time}
-                                    </span>
-                                    <span className="inline-flex items-center gap-1.5">
-                                        <MapPin className="w-3.5 h-3.5 text-[#BD6E37]" />
-                                        {selectedAgenda.location}
-                                    </span>
-                                </div>
-                            </div>
 
-                            {/* Daftar Cepat 4 Agenda Bulan Ini */}
-                            <div className="grid grid-cols-1 sm:grid-cols-2 gap-2">
-                                {MONTHLY_AGENDAS.map((item) => {
-                                    const active = item.day === selectedDay;
-                                    return (
-                                        <button
-                                            key={item.day}
-                                            type="button"
-                                            onClick={() => setSelectedDay(item.day)}
-                                            className={`text-left px-3.5 py-2.5 rounded-xl border transition cursor-pointer font-sans flex items-center gap-2.5 ${
-                                                active
-                                                    ? 'bg-[#38190C] border-[#38190C] text-white shadow-sm'
-                                                    : 'bg-[#FAF4ED] border-[#E8D8C6] text-[#2A1307] hover:border-[#BD6E37]'
-                                            }`}
-                                        >
-                                            <span
-                                                className={`w-7 h-7 rounded-lg text-xs font-bold flex items-center justify-center shrink-0 ${
-                                                    active ? 'bg-[#BD6E37] text-white' : 'bg-[#EAD9C5] text-[#2A1307]'
+                                {/* Daftar Cepat Agenda Bulan Ini */}
+                                <div className="grid grid-cols-1 sm:grid-cols-2 gap-2">
+                                    {monthAgendas.map((item) => {
+                                        const active = item.day === effectiveSelectedDay;
+                                        return (
+                                            <button
+                                                key={item.id}
+                                                type="button"
+                                                onClick={() => setSelectedDay(item.day)}
+                                                className={`text-left px-3.5 py-2.5 rounded-xl border transition cursor-pointer font-sans flex items-center gap-2.5 ${
+                                                    active
+                                                        ? 'bg-[#38190C] border-[#38190C] text-white shadow-sm'
+                                                        : 'bg-[#FAF4ED] border-[#E8D8C6] text-[#2A1307] hover:border-[#BD6E37]'
                                                 }`}
                                             >
-                                                {item.day}
-                                            </span>
-                                            <span className="text-xs font-semibold line-clamp-1">
-                                                {item.title}
-                                            </span>
-                                        </button>
-                                    );
-                                })}
+                                                <span
+                                                    className={`w-7 h-7 rounded-lg text-xs font-bold flex items-center justify-center shrink-0 ${
+                                                        active ? 'bg-[#BD6E37] text-white' : 'bg-[#EAD9C5] text-[#2A1307]'
+                                                    }`}
+                                                >
+                                                    {item.day}
+                                                </span>
+                                                <span className="text-xs font-semibold line-clamp-1">
+                                                    {item.title}
+                                                </span>
+                                            </button>
+                                        );
+                                    })}
+                                </div>
                             </div>
-                        </div>
+                        ) : (
+                            <div className="bg-[#FAF4ED] border border-[#E2D0BC] rounded-2xl p-5 text-center space-y-1.5">
+                                <p className="font-serif font-bold text-sm sm:text-base text-[#2A1307]">
+                                    Belum Ada Agenda Terjadwal di {monthNames[month]} {year}
+                                </p>
+                                <p className="font-sans text-xs text-[#5C4233]">
+                                    Agenda kegiatan resmi desa yang ditambahkan oleh admin akan otomatis muncul di kalender ini.
+                                </p>
+                            </div>
+                        )}
                     </div>
 
                     {/* Kolom Kanan: Tentang Website & 4 Statistik Resmi Desa */}

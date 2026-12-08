@@ -287,9 +287,19 @@ class FirebaseService
                 }
             }
 
+            $knowledgeDocs = $client->collection('knowledge_base')->documents();
+
+            $knowledgeRows = [];
+            foreach ($knowledgeDocs as $doc) {
+                if ($doc->exists()) {
+                    $knowledgeRows[] = ['id' => $doc->id(), 'data' => $doc->data()];
+                }
+            }
+
             return [
                 'newsRows' => $newsRows,
                 'umkmRows' => $umkmRows,
+                'knowledgeRows' => $knowledgeRows,
             ];
         });
 
@@ -305,9 +315,25 @@ class FirebaseService
             ->take(4)
             ->values();
 
+        $agendas = collect($raw['knowledgeRows'] ?? [])
+            ->map(fn (array $row) => $this->hydrateKnowledgeDocument($row['id'], $row['data']))
+            ->filter(fn (object $doc) => ! empty($doc->event_date) && preg_match('/^\d{4}-\d{2}-\d{2}$/', (string) $doc->event_date) === 1)
+            ->sortBy('event_date')
+            ->map(fn (object $doc) => [
+                'id' => $doc->id,
+                'date' => (string) $doc->event_date,
+                'title' => (string) $doc->topic,
+                'category' => (string) ($doc->category ?: 'Agenda & Kegiatan'),
+                'description' => (string) $doc->content,
+                'time' => (string) ($doc->event_time ?: 'Sesuai jadwal kegiatan'),
+                'location' => (string) ($doc->event_location ?: 'Desa Ngadiluwih'),
+            ])
+            ->values();
+
         return [
             'latestNews' => $latestNews,
             'featuredUmkm' => $featuredUmkm,
+            'agendas' => $agendas,
             'source' => 'firebase',
         ];
     }
@@ -1309,10 +1335,23 @@ class FirebaseService
     {
         $client = $this->firestoreOrFail();
 
+        $eventDate = isset($data['event_date']) && trim((string) $data['event_date']) !== ''
+            ? trim((string) $data['event_date'])
+            : null;
+        $eventTime = $eventDate !== null && isset($data['event_time']) && trim((string) $data['event_time']) !== ''
+            ? trim((string) $data['event_time'])
+            : null;
+        $eventLocation = $eventDate !== null && isset($data['event_location']) && trim((string) $data['event_location']) !== ''
+            ? trim((string) $data['event_location'])
+            : null;
+
         $payload = [
             'topic' => trim((string) ($data['topic'] ?? '')),
             'category' => trim((string) ($data['category'] ?? 'Umum')),
             'content' => trim((string) ($data['content'] ?? '')),
+            'event_date' => $eventDate,
+            'event_time' => $eventTime,
+            'event_location' => $eventLocation,
             'created_at' => Carbon::now()->toIso8601String(),
             'updated_at' => Carbon::now()->toIso8601String(),
         ];
@@ -1352,6 +1391,15 @@ class FirebaseService
             'topic' => $data['topic'] ?? '',
             'category' => $data['category'] ?? 'Umum',
             'content' => $data['content'] ?? '',
+            'event_date' => isset($data['event_date']) && is_string($data['event_date']) && trim($data['event_date']) !== ''
+                ? trim($data['event_date'])
+                : null,
+            'event_time' => isset($data['event_time']) && is_string($data['event_time']) && trim($data['event_time']) !== ''
+                ? trim($data['event_time'])
+                : null,
+            'event_location' => isset($data['event_location']) && is_string($data['event_location']) && trim($data['event_location']) !== ''
+                ? trim($data['event_location'])
+                : null,
             'created_at' => isset($data['created_at']) && is_string($data['created_at'])
                 ? Carbon::parse($data['created_at'])
                 : Carbon::now(),

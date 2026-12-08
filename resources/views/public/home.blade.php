@@ -7,6 +7,7 @@
     $initialProps = [
         'latestNews' => $latestNews ?? [],
         'featuredUmkm' => $featuredUmkm ?? [],
+        'agendas' => $agendas ?? [],
         'routes' => [
             'home' => route('home'),
             'profile' => route('profile'),

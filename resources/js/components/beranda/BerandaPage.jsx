@@ -10,6 +10,7 @@ export default function BerandaPage({ initialData = {} }) {
     const {
         latestNews = [],
         featuredUmkm = [],
+        agendas = [],
         routes = {},
     } = initialData;
 
@@ -31,7 +32,7 @@ export default function BerandaPage({ initialData = {} }) {
                 />
 
                 {/* 3. Agenda Terkini Interaktif & Profil Ringkas + Statistik Desa */}
-                <AgendaAndStatsSection routes={routes} />
+                <AgendaAndStatsSection agendas={agendas} routes={routes} />
 
                 {/* 4. Fitur Cerdas Asisten AI & Manfaatnya */}
                 <AiAssistantSection />

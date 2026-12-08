@@ -15,18 +15,6 @@
 
 @section('content')
 <div class="space-y-6">
-    @if(session('success'))
-        <div class="p-4 rounded-2xl bg-[#ECFDF5] dark:bg-[#064E3B]/30 border border-[#A7F3D0] dark:border-[#065F46] text-[#065F46] dark:text-[#A7F3D0] text-xs font-semibold flex items-center justify-between shadow-sm">
-            <span>✅ {{ session('success') }}</span>
-        </div>
-    @endif
-
-    @if(session('error'))
-        <div class="p-4 rounded-2xl bg-rose-50 dark:bg-rose-950/30 border border-rose-200 dark:border-rose-900 text-rose-800 dark:text-rose-300 text-xs font-semibold flex items-center justify-between shadow-sm">
-            <span>⚠️ {{ session('error') }}</span>
-        </div>
-    @endif
-
     <div class="grid grid-cols-1 lg:grid-cols-3 gap-6">
         
         <!-- Formulir Tambah Pengetahuan Baru -->
@@ -51,6 +39,7 @@
                         id="topic" 
                         name="topic" 
                         required 
+                        value="{{ old('topic') }}"
                         placeholder="Contoh: SOP Surat Domisili 2026" 
                         class="w-full px-4 py-3 text-xs sm:text-sm rounded-2xl border border-[#EADBCC] dark:border-[#2A1E17] text-stone-800 dark:text-[#F8F1EB] placeholder-stone-400 focus:outline-none focus:border-[#C07044] focus:ring-1 focus:ring-[#C07044] bg-[#FAF4ED] dark:bg-[#221A14] transition"
                     >
@@ -66,13 +55,73 @@
                         required 
                         class="w-full px-4 py-3 text-xs sm:text-sm rounded-2xl border border-[#EADBCC] dark:border-[#2A1E17] text-stone-800 dark:text-[#F8F1EB] focus:outline-none focus:border-[#C07044] focus:ring-1 focus:ring-[#C07044] bg-[#FAF4ED] dark:bg-[#221A14] transition"
                     >
-                        <option value="Administrasi & Surat">Administrasi & Surat</option>
-                        <option value="Regulasi & Perdes">Regulasi & Perdes</option>
-                        <option value="Profil & Struktur Desa">Profil & Struktur Desa</option>
-                        <option value="Katalog UMKM">Katalog UMKM</option>
-                        <option value="Agenda & Kegiatan">Agenda & Kegiatan</option>
-                        <option value="Umum & Layanan">Umum & Layanan</option>
+                        <option value="Administrasi & Surat" @selected(old('category') === 'Administrasi & Surat')>Administrasi & Surat</option>
+                        <option value="Regulasi & Perdes" @selected(old('category') === 'Regulasi & Perdes')>Regulasi & Perdes</option>
+                        <option value="Profil & Struktur Desa" @selected(old('category') === 'Profil & Struktur Desa')>Profil & Struktur Desa</option>
+                        <option value="Katalog UMKM" @selected(old('category') === 'Katalog UMKM')>Katalog UMKM</option>
+                        <option value="Agenda & Kegiatan" @selected(old('category') === 'Agenda & Kegiatan')>Agenda & Kegiatan</option>
+                        <option value="Umum & Layanan" @selected(old('category') === 'Umum & Layanan')>Umum & Layanan</option>
                     </select>
+                </div>
+
+                <!-- Pilihan Tanggal Agenda (Opsional) -->
+                <div class="p-4 rounded-2xl bg-[#F5ECE1]/80 dark:bg-[#221A14]/90 border border-[#EADBCC] dark:border-[#34261D] space-y-3">
+                    <div class="flex items-center justify-between gap-2">
+                        <label for="event_date" class="block text-xs font-bold text-[#38190C] dark:text-[#F8F1EB] uppercase tracking-wider font-serif-title">
+                            Tanggal Agenda <span class="text-[10px] font-sans font-semibold normal-case text-[#8C5B3A] dark:text-[#D4A987]">(Opsional)</span>
+                        </label>
+                        <button
+                            type="button"
+                            id="clear_event_date_btn"
+                            onclick="clearAgendaDate()"
+                            class="{{ old('event_date') ? '' : 'hidden' }} text-[11px] font-semibold text-rose-600 dark:text-rose-400 hover:underline cursor-pointer"
+                        >
+                            Hapus tanggal
+                        </button>
+                    </div>
+                    <input
+                        type="date"
+                        id="event_date"
+                        name="event_date"
+                        value="{{ old('event_date') }}"
+                        onchange="toggleAgendaMetaFields()"
+                        class="w-full px-4 py-2.5 text-xs sm:text-sm rounded-xl border border-[#EADBCC] dark:border-[#2A1E17] text-stone-800 dark:text-[#F8F1EB] focus:outline-none focus:border-[#C07044] focus:ring-1 focus:ring-[#C07044] bg-[#FAF4ED] dark:bg-[#18120D] transition"
+                    >
+                    <p class="text-[11px] text-[#765F50] dark:text-[#BCAAA0] leading-relaxed">
+                        Kosongkan jika hanya untuk pengetahuan AI. Jika tanggal dipilih, info ini otomatis masuk ke <strong>Knowledge AI</strong> sekaligus tampil di <strong>Kalender Agenda Beranda</strong>.
+                    </p>
+                    @error('event_date')
+                        <p class="text-[11px] font-semibold text-rose-600">{{ $message }}</p>
+                    @enderror
+
+                    <div id="agenda_meta_fields" class="{{ old('event_date') ? '' : 'hidden' }} grid grid-cols-1 sm:grid-cols-2 gap-3 pt-1">
+                        <div>
+                            <label for="event_time" class="block text-[11px] font-semibold text-[#5C3A26] dark:text-[#E6D7CD] mb-1">
+                                Jam Kegiatan (Opsional)
+                            </label>
+                            <input
+                                type="text"
+                                id="event_time"
+                                name="event_time"
+                                value="{{ old('event_time') }}"
+                                placeholder="Contoh: 08.00 - 11.00 WIB"
+                                class="w-full px-3.5 py-2 text-xs rounded-xl border border-[#EADBCC] dark:border-[#2A1E17] text-stone-800 dark:text-[#F8F1EB] placeholder-stone-400 focus:outline-none focus:border-[#C07044] bg-[#FAF4ED] dark:bg-[#18120D]"
+                            >
+                        </div>
+                        <div>
+                            <label for="event_location" class="block text-[11px] font-semibold text-[#5C3A26] dark:text-[#E6D7CD] mb-1">
+                                Lokasi (Opsional)
+                            </label>
+                            <input
+                                type="text"
+                                id="event_location"
+                                name="event_location"
+                                value="{{ old('event_location') }}"
+                                placeholder="Contoh: Balai Desa Ngadiluwih"
+                                class="w-full px-3.5 py-2 text-xs rounded-xl border border-[#EADBCC] dark:border-[#2A1E17] text-stone-800 dark:text-[#F8F1EB] placeholder-stone-400 focus:outline-none focus:border-[#C07044] bg-[#FAF4ED] dark:bg-[#18120D]"
+                            >
+                        </div>
+                    </div>
                 </div>
 
                 <div>
@@ -86,7 +135,7 @@
                         required 
                         placeholder="Tuliskan aturan, syarat, jam buka, atau jawaban lengkap yang harus dipahami AI..." 
                         class="w-full px-4 py-3 text-xs sm:text-sm rounded-2xl border border-[#EADBCC] dark:border-[#2A1E17] text-stone-800 dark:text-[#F8F1EB] placeholder-stone-400 focus:outline-none focus:border-[#C07044] focus:ring-1 focus:ring-[#C07044] bg-[#FAF4ED] dark:bg-[#221A14] transition"
-                    ></textarea>
+                    >{{ old('content') }}</textarea>
                 </div>
 
                 <div class="pt-2">
@@ -125,6 +174,11 @@
                                     <span class="px-3 py-0.5 rounded-full font-bold text-[10px] bg-[#F5ECE1] dark:bg-[#2D211A] border border-[#EADBCC] dark:border-[#3D2C22] text-[#B45309] dark:text-[#FBBF24]">
                                         {{ $doc->category }}
                                     </span>
+                                    @if(!empty($doc->event_date))
+                                        <span class="px-2.5 py-0.5 rounded-full font-bold text-[10px] bg-[#BD6E37] text-white">
+                                            📅 Kalender: {{ \Carbon\Carbon::parse($doc->event_date)->locale('id')->translatedFormat('d M Y') }}
+                                        </span>
+                                    @endif
                                     <span class="text-[11px] text-stone-400">
                                         Diperbarui: {{ $doc->created_at ? $doc->created_at->format('d M Y, H:i') : now()->format('d M Y, H:i') }} WIB
                                     </span>
@@ -163,4 +217,31 @@
 
     </div>
 </div>
+
+<script>
+    function toggleAgendaMetaFields() {
+        const dateInput = document.getElementById('event_date');
+        const metaBox = document.getElementById('agenda_meta_fields');
+        const clearBtn = document.getElementById('clear_event_date_btn');
+        const hasDate = Boolean(dateInput && dateInput.value);
+
+        if (metaBox) {
+            metaBox.classList.toggle('hidden', !hasDate);
+        }
+        if (clearBtn) {
+            clearBtn.classList.toggle('hidden', !hasDate);
+        }
+    }
+
+    function clearAgendaDate() {
+        const dateInput = document.getElementById('event_date');
+        const timeInput = document.getElementById('event_time');
+        const locInput = document.getElementById('event_location');
+
+        if (dateInput) dateInput.value = '';
+        if (timeInput) timeInput.value = '';
+        if (locInput) locInput.value = '';
+        toggleAgendaMetaFields();
+    }
+</script>
 @endsection

@@ -1,4 +1,5 @@
 import os
+import re
 from typing import Any, Dict, List
 from langchain_google_genai import ChatGoogleGenerativeAI
 
@@ -12,11 +13,14 @@ except ImportError:
 
 try:
     from langchain_core.prompts import PromptTemplate
+    from langchain_core.retrievers import BaseRetriever
+    from langchain_core.documents import Document
 except ImportError:
     from langchain.prompts import PromptTemplate
+    from langchain.schema import BaseRetriever, Document
 
 from app.config import GOOGLE_API_KEY, GEMINI_MODEL
-from app.vector_store import get_vector_store
+from app.vector_store import get_vector_store, load_firestore_docs_snapshot
 
 
 # Template System Prompt Khusus Asisten AI Desa Ngadiluwih yang Luwes & Cerdas
@@ -29,7 +33,8 @@ Pedoman Perilaku & Respon Anda:
    - Jangan pernah mengulang-ulang jawaban template kaku yang membosankan.
 
 2. Rujukan Konteks Resmi Desa:
-   - Untuk pertanyaan seputar layanan administrasi surat (SKU, SKCK, Surat Domisili, SKTM), profil aparatur/kepala desa (Bapak L. Ragil Panca Yugha), direktori UMKM warga, dan jam kantor, utamakan fakta pada "Konteks Dokumen Resmi Desa" di bawah.
+   - Untuk pertanyaan seputar layanan administrasi surat (SKU, SKCK, Surat Domisili, SKTM), agenda/jadwal kegiatan desa (termasuk tanggal & lokasi acara), profil aparatur/kepala desa (Bapak L. Ragil Panca Yugha), direktori UMKM warga, dan jam kantor, utamakan fakta pada "Konteks Dokumen Resmi Desa" di bawah.
+   - Jika warga menanyakan kegiatan pada tanggal tertentu (misalnya "tanggal 14 ada apa" atau "kalo 14 desember ada apa"), periksa seluruh daftar agenda pada konteks dokumen resmi desa dan sebutkan acara yang sesuai tanggal tersebut secara akurat.
    - Sampaikan langkah-langkah atau syarat surat secara jelas, terstruktur, dan mudah dipahami warga.
 
 3. Pertanyaan Umum / Di Luar Desa:
@@ -59,13 +64,68 @@ def reset_rag_cache() -> None:
     _CURRENT_MODEL_NAME = None
 
 
+MONTH_ALIASES = [
+    "januari", "februari", "maret", "april", "mei", "juni",
+    "juli", "agustus", "september", "oktober", "november", "desember",
+]
+
+AGENDA_KEYWORDS = {
+    "agenda", "acara", "kegiatan", "jadwal", "event", "kapan", "tanggal", "tgl", "ada apa",
+}
+
+
+class HybridVillageRetriever(BaseRetriever):
+    """Menggabungkan pencarian vektor Chroma dengan pencocokan tanggal/kata kunci agenda Firestore."""
+
+    base_retriever: Any
+
+    def _get_relevant_documents(self, query: str, *, run_manager: Any = None) -> List[Document]:
+        docs: List[Document] = list(self.base_retriever.invoke(query))
+        seen_contents = {d.page_content for d in docs}
+
+        q_lower = query.lower().strip()
+        day_numbers = set(re.findall(r"\b\d{1,2}\b", q_lower))
+        has_month = any(m in q_lower for m in MONTH_ALIASES)
+        has_agenda_intent = any(kw in q_lower for kw in AGENDA_KEYWORDS) or bool(day_numbers and has_month) or ("ada apa" in q_lower)
+
+        firestore_docs = load_firestore_docs_snapshot()
+        matched_extra: List[Document] = []
+
+        for fdoc in firestore_docs:
+            content_lower = fdoc.page_content.lower()
+            is_agenda_doc = "tanggal agenda:" in content_lower or "agenda & kegiatan" in content_lower
+
+            # Cocokkan angka tanggal (mis. "14" -> "14 Desember" atau "-14)")
+            day_hit = any(
+                re.search(rf"(?<!\d)0?{re.escape(num)}(?!\d)", content_lower)
+                for num in day_numbers
+            )
+
+            # Cocokkan kata kunci non-stopwords dari pertanyaan
+            query_tokens = [w for w in re.findall(r"[a-z0-9]+", q_lower) if len(w) >= 3]
+            token_hit = any(tok in content_lower for tok in query_tokens)
+
+            if day_hit or (has_agenda_intent and is_agenda_doc) or token_hit:
+                matched_extra.append(fdoc)
+
+        # Prioritaskan dokumen yang cocok persis agar selalu terbaca oleh LLM
+        prioritized: List[Document] = []
+        for extra in matched_extra:
+            if extra.page_content not in seen_contents:
+                prioritized.append(extra)
+                seen_contents.add(extra.page_content)
+
+        return prioritized + docs
+
+
 def create_chain_for_model(model_name: str) -> RetrievalQA:
     """Membuat instance RetrievalQA Chain untuk model tertentu."""
     vector_store = get_vector_store()
-    retriever = vector_store.as_retriever(
+    base_retriever = vector_store.as_retriever(
         search_type="similarity",
-        search_kwargs={"k": 3},
+        search_kwargs={"k": 5},
     )
+    retriever = HybridVillageRetriever(base_retriever=base_retriever)
 
     llm = ChatGoogleGenerativeAI(
         model=model_name,
