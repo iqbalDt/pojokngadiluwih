@@ -18,22 +18,22 @@ export default function BerandaPage({ initialData = {} }) {
             {/* Top Navbar */}
             <Navbar routes={routes} />
 
-            {/* Main Content Sections */}
+            {/* Main Content Sections (Diurutkan berdasarkan prioritas informasi warga) */}
             <main className="flex-grow">
-                {/* 1. Hero Section (MacBook Air - 1) */}
+                {/* 1. Hero Section: Fitur Cari Layanan & Pintasan Utama */}
                 <HeroSection routes={routes} />
 
-                {/* 2. Agenda Terkini & Tentang Website + Stats (MacBook Air - 2) */}
-                <AgendaAndStatsSection />
-
-                {/* 3. Katalog UMKM & Kabar Desa (MacBook Air - 6) */}
+                {/* 2. Informasi Utama Terpusat: Kabar Desa & Katalog UMKM Unggulan */}
                 <UmkmAndNewsSection
                     featuredUmkm={featuredUmkm}
                     latestNews={latestNews}
                     routes={routes}
                 />
 
-                {/* 4. Fitur Cerdas AI Assistance Banner (Frame 13) */}
+                {/* 3. Agenda Terkini Interaktif & Profil Ringkas + Statistik Desa */}
+                <AgendaAndStatsSection routes={routes} />
+
+                {/* 4. Fitur Cerdas Asisten AI & Manfaatnya */}
                 <AiAssistantSection />
             </main>
 

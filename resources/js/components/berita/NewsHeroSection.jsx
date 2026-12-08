@@ -35,13 +35,13 @@ export default function NewsHeroSection({
                 </div>
 
                 {/* Big Serif Heading */}
-                <h1 className="font-serif font-extrabold text-3xl sm:text-4xl md:text-5xl lg:text-6xl text-[#2A1307] tracking-tight leading-[1.15] mb-3">
+                <h1 className="font-serif font-extrabold text-3xl sm:text-4xl md:text-5xl lg:text-6xl text-[#FFFDF9] tracking-tight leading-[1.15] mb-3">
                     Berita &amp; Pengumuman Desa<br />
                     <span>Ngadiluwih</span>
                 </h1>
 
                 {/* Description */}
-                <p className="font-serif text-[#38190C] text-sm sm:text-base md:text-lg max-w-3xl leading-relaxed mb-6">
+                <p className="font-sans font-medium text-[#FFF5EA] text-sm sm:text-base md:text-lg max-w-3xl leading-relaxed mb-6">
                     Ikuti informasi resmi seputar program pembangunan, agenda posyandu, penyaluran bantuan sosial, serta kabar guyub rukun kemasyarakatan terkini.
                 </p>
 
@@ -83,7 +83,7 @@ export default function NewsHeroSection({
                                     className={`px-4 sm:px-5 py-2 rounded-full text-xs sm:text-sm whitespace-nowrap transition-all duration-200 cursor-pointer ${
                                         isActive
                                             ? 'bg-[#2A1408] text-white font-semibold shadow-md'
-                                            : 'bg-transparent text-[#FDEEE0]/85 hover:text-white font-medium hover:bg-black/10'
+                                            : 'bg-white/15 text-white hover:bg-white/25 font-semibold'
                                     }`}
                                 >
                                     {cat.label}

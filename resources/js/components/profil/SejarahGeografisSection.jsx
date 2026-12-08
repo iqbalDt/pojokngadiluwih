@@ -12,7 +12,7 @@ export default function SejarahGeografisSection() {
                     
                     {/* Top Pill Header (Lebar & tegas sesuai panah 1) */}
                     <div className="mb-6 sm:mb-8">
-                        <span className="inline-block bg-[#BD6E37] text-white px-6 sm:px-8 lg:px-9 py-2.5 sm:py-3 rounded-full font-serif font-bold text-xs sm:text-sm lg:text-base tracking-wider uppercase shadow-sm">
+                        <span className="inline-block bg-[#BD6E37] text-white px-6 sm:px-8 lg:px-9 py-2.5 sm:py-3 rounded-full font-sans font-bold text-xs sm:text-sm lg:text-base tracking-wider uppercase shadow-sm">
                             SEJARAH SINGKAT DESA NGADILUWIH &amp; KONDISI GEOGRAFIS
                         </span>
                     </div>
@@ -35,7 +35,7 @@ export default function SejarahGeografisSection() {
                                     /* Image fallback with village sunset tone */
                                     <div className="w-full h-full bg-gradient-to-br from-[#BD6E37] via-[#D58C55] to-[#A85827] flex flex-col items-center justify-center text-white/80 p-6 text-center">
                                         <ImageIcon className="w-12 h-12 text-white/90 mb-3" />
-                                        <span className="font-serif italic text-sm text-white font-medium">
+                                        <span className="font-sans italic text-sm text-white font-medium">
                                             Lanskap Sejarah &amp; Pertanian Ngadiluwih
                                         </span>
                                     </div>
@@ -44,7 +44,7 @@ export default function SejarahGeografisSection() {
                         </div>
 
                         {/* Right Column: Narrative Text & Batas Wilayah (Full Serif font) */}
-                        <div className="lg:col-span-7 flex flex-col justify-between space-y-5 font-serif text-[#38190C]">
+                        <div className="lg:col-span-7 flex flex-col justify-between space-y-5 font-sans font-medium text-[#2A1307]">
                             {/* Narrative Paragraph */}
                             <p className="text-sm sm:text-base lg:text-lg xl:text-xl leading-relaxed text-justify sm:text-left font-normal">
                                 Desa Ngadiluwih, yang terletak di Kabupaten Kediri, memiliki sejarah yang kaya dan berakar pada tradisi lokal. Desa ini dikenal sebagai wilayah pertanian yang subur, dengan masyarakat yang bergantung pada hasil pertanian seperti padi, jagung, dan sayuran. Sejak zaman kolonial, Ngadiluwih telah menjadi pusat aktivitas agraris, yang turut mempengaruhi pola kehidupan sosial dan budaya masyarakatnya.

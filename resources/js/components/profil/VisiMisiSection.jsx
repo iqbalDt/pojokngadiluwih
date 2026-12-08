@@ -22,7 +22,7 @@ export default function VisiMisiSection() {
 
                             {/* Inset Quote Box */}
                             <div className="border-l-4 border-[#4A2411] bg-[#FAF1E6] rounded-r-2xl rounded-l-md p-5 sm:p-7 shadow-sm">
-                                <p className="font-serif text-sm sm:text-base lg:text-lg text-[#38190C] leading-relaxed">
+                                <p className="font-sans text-sm sm:text-base lg:text-lg text-[#38190C] leading-relaxed">
                                     Terwujudnya Desa Ngadiluwih yang mandiri, sejahtera, berkarakter, dan berdaya saing berbasis potensi pertanian menuju masyarakat yang adil dan makmur.
                                 </p>
                             </div>
@@ -38,7 +38,7 @@ export default function VisiMisiSection() {
 
                             {/* Inset Numbered List Box with brown accent bar matching Visi */}
                             <div className="border-l-4 border-[#4A2411] bg-[#FAF1E6] rounded-r-2xl rounded-l-md p-5 sm:p-7 shadow-sm">
-                                <ol className="font-serif space-y-3 sm:space-y-3.5 text-xs sm:text-sm lg:text-base text-[#38190C] leading-relaxed list-decimal list-outside pl-5 font-normal">
+                                <ol className="font-sans space-y-3 sm:space-y-3.5 text-xs sm:text-sm lg:text-base text-[#38190C] leading-relaxed list-decimal list-outside pl-5 font-normal">
                                     {misiList.map((item, idx) => (
                                         <li key={idx} className="pl-1">
                                             {item}

@@ -53,15 +53,15 @@ export default function NewsGridSection({
                 {/* Section Header Row */}
                 <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-2 mb-6 sm:mb-8">
                     <div>
-                        <span className="text-xs uppercase tracking-widest font-sans font-semibold text-[#F7D6BD] block">
+                        <span className="text-xs uppercase tracking-widest font-sans font-semibold text-[#FDEEE0] block">
                             KANAL BERITA TERBARU
                         </span>
-                        <h2 className="font-serif font-bold text-lg sm:text-xl text-[#FAF3EA] mt-0.5">
+                        <h2 className="font-serif font-bold text-lg sm:text-xl text-[#FFFDF9] mt-0.5">
                             Kabar &amp; Dinamika Dusun
                         </h2>
                     </div>
 
-                    <div className="text-xs sm:text-sm font-medium text-[#F7D6BD]">
+                    <div className="text-xs sm:text-sm font-semibold text-[#FDEEE0]">
                         Menampilkan {displayedCount} dari {totalCount} Warta
                     </div>
                 </div>
@@ -119,7 +119,7 @@ export default function NewsGridSection({
                                     </h3>
 
                                     {/* Excerpt */}
-                                    <p className="font-serif text-xs sm:text-sm text-[#4E3120] leading-relaxed line-clamp-3 mb-6">
+                                    <p className="font-sans text-xs sm:text-sm text-[#4E3120] leading-relaxed line-clamp-3 mb-6">
                                         {article.excerpt}
                                     </p>
                                 </div>
@@ -132,7 +132,7 @@ export default function NewsGridSection({
 
                                     <a
                                         href={showUrl}
-                                        className="inline-flex items-center gap-1 font-serif font-bold text-[#2B140B] group-hover:text-[#8E4A1E] transition"
+                                        className="inline-flex items-center gap-1 font-sans font-bold text-[#2B140B] group-hover:text-[#8E4A1E] transition"
                                     >
                                         <span>Baca Selengkapnya</span>
                                         <ArrowRight className="w-3.5 h-3.5 group-hover:translate-x-1 transition-transform" />
@@ -161,7 +161,7 @@ export default function NewsGridSection({
                             </span>
                         )}
 
-                        <span className="text-xs font-bold text-[#FDEEE0] px-3">
+                        <span className="text-xs font-bold text-[#2A1307] px-3">
                             Halaman {pagination.currentPage} dari {pagination.lastPage}
                         </span>
 

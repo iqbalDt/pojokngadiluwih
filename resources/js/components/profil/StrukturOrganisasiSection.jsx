@@ -12,7 +12,7 @@ function OrgCard({ role, name, className = '', style = {} }) {
                 {role}
             </div>
             {/* Bottom Bar: Warm Terracotta/Peach */}
-            <div className="bg-[#DE9D6D] text-[#38190C] py-1.5 px-2 text-xs font-serif font-bold whitespace-nowrap">
+            <div className="bg-[#DE9D6D] text-[#38190C] py-1.5 px-2 text-xs font-sans font-bold whitespace-nowrap">
                 {name}
             </div>
         </div>
@@ -25,9 +25,9 @@ export default function StrukturOrganisasiSection() {
             <div className="w-full px-4 sm:px-8 md:px-12 lg:px-16 xl:px-20">
                 {/* Title */}
                 <div className="text-center mb-8 sm:mb-10">
-                    <h2 className="font-serif text-3xl sm:text-4xl lg:text-5xl font-bold text-[#2A1307] tracking-tight leading-tight">
+                    <h2 className="font-serif text-3xl sm:text-4xl lg:text-5xl font-bold text-[#FFFDF9] tracking-tight leading-tight">
                         Struktur Organisasi <br />
-                        <span className="font-normal text-[#38190C]">Pemerintah Desa Ngadiluwih</span>
+                        <span className="font-normal text-[#FDEEE0]">Pemerintah Desa Ngadiluwih</span>
                     </h2>
                 </div>
 
@@ -170,7 +170,7 @@ export default function StrukturOrganisasiSection() {
                 </div>
 
                 {/* Mobile scroll hint */}
-                <div className="block lg:hidden text-center text-xs text-[#FFF9F3] font-serif italic pt-3 opacity-90">
+                <div className="block lg:hidden text-center text-xs text-[#FFF5EA] font-sans font-medium italic pt-3">
                     💡 Geser bagan ke samping untuk melihat seluruh aparat desa secara utuh
                 </div>
             </div>

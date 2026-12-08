@@ -1,5 +1,5 @@
 import React, { useState } from 'react';
-import { Search, MessageSquare, Clock, Building2, Trees } from 'lucide-react';
+import { Search, Clock, FileText, Store, MessageSquare, Sparkles } from 'lucide-react';
 
 export default function HeroSection({ routes = {} }) {
     const [searchQuery, setSearchQuery] = useState('');
@@ -7,8 +7,16 @@ export default function HeroSection({ routes = {} }) {
 
     const handleSearch = (e) => {
         e.preventDefault();
-        if (searchQuery.trim()) {
-            window.location.href = `${routes.umkmIndex || '/umkm'}?q=${encodeURIComponent(searchQuery)}`;
+        const q = searchQuery.trim();
+        if (!q) return;
+
+        const lower = q.toLowerCase();
+        if (/(surat|sku|skck|domisili|sktm|nikah|kematian|panduan|pengantar|ktp|kk)/.test(lower)) {
+            window.location.href = `${routes.servicesGuides || '/layanan/panduan'}?q=${encodeURIComponent(q)}`;
+        } else if (/(berita|kabar|pengumuman|agenda|kegiatan|info)/.test(lower)) {
+            window.location.href = `${routes.newsIndex || '/berita'}?q=${encodeURIComponent(q)}`;
+        } else {
+            window.location.href = `${routes.umkmIndex || '/umkm'}?q=${encodeURIComponent(q)}`;
         }
     };
 
@@ -19,115 +27,107 @@ export default function HeroSection({ routes = {} }) {
     };
 
     return (
-        <section className="relative bg-[#BD6E37] text-white py-10 sm:py-14 lg:py-16 xl:py-20 overflow-hidden w-full">
-            {/* Subtle decorative pattern background */}
-            <div className="absolute inset-0 opacity-10 bg-[radial-gradient(#ffffff_1.5px,transparent_1.5px)] [background-size:24px_24px] pointer-events-none" />
+        <section className="relative bg-[#2A1307] text-[#FFFDF9] py-16 sm:py-20 lg:py-24 xl:py-28 overflow-hidden w-full">
+            {/* Background Foto Desa Full-Bleed */}
+            {!imgError ? (
+                <img
+                    src="https://images.unsplash.com/photo-1500382017468-9049fed747ef?q=80&w=1600&auto=format&fit=crop"
+                    alt="Pemandangan Alam Desa Ngadiluwih"
+                    onError={() => setImgError(true)}
+                    className="absolute inset-0 w-full h-full object-cover object-center scale-[1.02] pointer-events-none select-none"
+                />
+            ) : (
+                <div className="absolute inset-0 bg-gradient-to-br from-[#5C2E14] via-[#38190C] to-[#1D0D06] pointer-events-none" />
+            )}
 
-            {/* Full-width container: fills screen from left to right */}
-            <div className="w-full px-4 sm:px-8 md:px-12 lg:px-16 xl:px-20 relative">
-                <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-12 xl:gap-16 items-stretch">
-                    
-                    {/* Left Column - Content (Rata Kiri, bentang penuh) */}
-                    <div className="lg:col-span-7 xl:col-span-7 flex flex-col justify-between gap-6 xl:gap-8">
-                        <div className="space-y-4 sm:space-y-6">
-                            {/* Tag Pill */}
-                            <div className="inline-flex items-center gap-2 px-3.5 sm:px-4 py-1.5 rounded-full bg-[#8E4A1E]/80 border border-[#A85B28] text-[#FDEBDD] text-xs sm:text-sm font-semibold w-fit tracking-wide shadow-sm">
-                                <span>PORTAL LAYANAN DIGITAL DESA</span>
-                                <span className="opacity-50">|</span>
-                                <span>KECAMATAN NGADILUWIH, KAB. KEDIRI</span>
-                            </div>
+            {/* Overlay Gelap-Hangat untuk Kontras Teks Optimal */}
+            <div className="absolute inset-0 bg-gradient-to-b from-[#1A0B05]/80 via-[#281207]/70 to-[#180A04]/88 pointer-events-none" />
 
-                            {/* Hero Title */}
-                            <h1 className="font-serif text-4xl sm:text-5xl lg:text-6xl xl:text-7xl font-bold text-[#2A1307] tracking-tight leading-[1.12]">
-                                Layanan Desa <br />
-                                <span className="italic font-normal text-[#3D1E0F]">Ngadiluwih</span>
-                            </h1>
+            {/* Konten Terpusat */}
+            <div className="relative z-10 w-full max-w-4xl mx-auto px-4 sm:px-8 text-center flex flex-col items-center">
+                {/* Badge Lokasi */}
+                <div className="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-white/15 backdrop-blur-md border border-white/25 text-[#FFF8F0] text-xs font-sans font-semibold tracking-wider uppercase mb-6 shadow-sm">
+                    <span>Portal Layanan Digital</span>
+                    <span className="opacity-60">•</span>
+                    <span>Desa Ngadiluwih, Kab. Kediri</span>
+                </div>
 
-                            {/* Subtitle Description */}
-                            <p className="font-serif text-[#38190C] text-sm sm:text-base md:text-lg leading-relaxed max-w-3xl">
-                                Selamat datang di PojokNgadiluwih. Akses layanan administrasi desa, temukan produk UMKM lokal terbaik dengan pesan langsung via WhatsApp, dan manfaatkan asisten AI kami.
-                            </p>
+                {/* Judul Utama (Font Serif Konsisten) */}
+                <h1 className="font-serif text-4xl sm:text-5xl lg:text-6xl font-bold text-[#FFFDF9] tracking-tight leading-[1.12] drop-shadow-sm mb-4">
+                    Layanan Desa <span className="italic font-semibold text-[#F4B886]">Ngadiluwih</span>
+                </h1>
 
-                            {/* Quote Card */}
-                            <div className="bg-[#994F21]/80 border border-[#B36331] rounded-2xl p-5 sm:p-6 text-[#FDF5ED] shadow-sm w-full">
-                                <span className="text-[11px] sm:text-xs font-bold tracking-widest uppercase text-[#F3CDB2] block mb-1.5">
-                                    DESA NGADILUWIH
-                                </span>
-                                <p className="text-sm sm:text-base lg:text-lg italic leading-relaxed text-[#FFF8F3]">
-                                    &ldquo;Ngadiluwih adalah desa yang asri, guyub rukun, dan bertumbuh maju bersama seluruh warganya.&rdquo;
-                                </p>
-                            </div>
+                {/* Subjudul Ringkas (Font Sans Konsisten, Kontras Tinggi) */}
+                <p className="font-sans text-sm sm:text-base lg:text-lg text-[#F5E8DC] leading-relaxed max-w-2xl mb-8">
+                    Cari panduan surat administrasi, informasi desa, produk UMKM lokal, hingga konsultasi 24 jam bersama Asisten AI dalam satu portal terpadu.
+                </p>
+
+                {/* Kotak Fitur Cari Layanan Utama */}
+                <div className="w-full max-w-2xl">
+                    <form onSubmit={handleSearch} className="relative w-full">
+                        <div className="absolute left-5 top-1/2 -translate-y-1/2 text-[#6E4F3E] dark:text-[#C7B6A8] pointer-events-none">
+                            <Search className="w-5 h-5" />
                         </div>
+                        <input
+                            type="text"
+                            value={searchQuery}
+                            onChange={(e) => setSearchQuery(e.target.value)}
+                            placeholder="Cari layanan surat, berita desa, atau produk UMKM..."
+                            className="w-full bg-[#FFFDF9] dark:bg-[#1E1611] text-[#2A1307] dark:text-[#FAF3EB] placeholder-[#7A5E4E] dark:placeholder-[#A89485] font-sans text-sm sm:text-base rounded-full pl-13 pr-28 sm:pr-32 py-4 shadow-2xl focus:outline-none focus:ring-2 focus:ring-[#F4B886] border border-[#E5D3C0] dark:border-[#4A3628] transition"
+                        />
+                        <button
+                            type="submit"
+                            className="absolute right-2 top-1/2 -translate-y-1/2 px-5 sm:px-6 py-2.5 rounded-full bg-[#BD6E37] hover:bg-[#A35A28] text-white font-sans font-semibold text-xs sm:text-sm transition shadow-md cursor-pointer"
+                        >
+                            Cari
+                        </button>
+                    </form>
 
-                        {/* Search Bar */}
-                        <form onSubmit={handleSearch} className="relative w-full pt-2">
-                            <input
-                                type="text"
-                                value={searchQuery}
-                                onChange={(e) => setSearchQuery(e.target.value)}
-                                placeholder="Pencarian layanan, surat, atau produk UMKM..."
-                                className="w-full bg-[#FBF6F0] text-[#3D1E0F] placeholder-[#8C7063] text-sm sm:text-base rounded-full pl-6 pr-16 py-4 sm:py-4.5 shadow-lg focus:outline-none focus:ring-2 focus:ring-[#3D1E0F] border border-[#ECDCCB] transition"
-                            />
-                            <button
-                                type="submit"
-                                aria-label="Cari"
-                                className="absolute right-2.5 top-1/2 -translate-y-1/2 w-11 h-11 rounded-full bg-[#3D1E0F] hover:bg-[#251208] text-white flex items-center justify-center transition shadow-md group"
-                            >
-                                <Search className="w-5 h-5 group-hover:scale-110 transition-transform" />
-                            </button>
-                        </form>
+                    {/* Pintasan Cepat Fitur Layanan */}
+                    <div className="flex flex-wrap items-center justify-center gap-2 sm:gap-2.5 mt-4">
+                        <a
+                            href={routes.servicesGuides || '/layanan/panduan'}
+                            className="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-full bg-white/15 hover:bg-white/25 backdrop-blur-md border border-white/25 text-[#FFFDF9] font-sans text-xs font-medium transition"
+                        >
+                            <FileText className="w-3.5 h-3.5 text-[#F4B886]" />
+                            <span>Panduan Surat</span>
+                        </a>
+                        <a
+                            href={routes.umkmIndex || '/umkm'}
+                            className="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-full bg-white/15 hover:bg-white/25 backdrop-blur-md border border-white/25 text-[#FFFDF9] font-sans text-xs font-medium transition"
+                        >
+                            <Store className="w-3.5 h-3.5 text-[#F4B886]" />
+                            <span>Katalog UMKM</span>
+                        </a>
+                        <a
+                            href={routes.servicesFeedback || '/layanan/aspirasi'}
+                            className="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-full bg-white/15 hover:bg-white/25 backdrop-blur-md border border-white/25 text-[#FFFDF9] font-sans text-xs font-medium transition"
+                        >
+                            <MessageSquare className="w-3.5 h-3.5 text-[#F4B886]" />
+                            <span>Aspirasi Warga</span>
+                        </a>
+                        <button
+                            type="button"
+                            onClick={handleOpenChatbot}
+                            className="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-full bg-[#BD6E37]/90 hover:bg-[#A35A28] border border-[#F4B886]/50 text-white font-sans text-xs font-semibold transition cursor-pointer shadow-sm"
+                        >
+                            <Sparkles className="w-3.5 h-3.5" />
+                            <span>Tanya Asisten AI</span>
+                        </button>
                     </div>
+                </div>
 
-                    {/* Right Column - Media Banner & Status Pill (Rata Kanan, meregang penuh) */}
-                    <div className="lg:col-span-5 xl:col-span-5 flex flex-col justify-between items-stretch gap-4 min-h-[320px] sm:min-h-[400px] lg:min-h-full">
-                        {/* Media Container */}
-                        <div className="w-full flex-1 rounded-3xl bg-[#FAF1E6] p-2.5 sm:p-3 shadow-xl border border-[#D59E75]/40 relative overflow-hidden group min-h-[280px] sm:min-h-[360px] lg:min-h-[440px] flex flex-col justify-between">
-                            {!imgError ? (
-                                <img
-                                    src="https://images.unsplash.com/photo-1500382017468-9049fed747ef?q=80&w=1200&auto=format&fit=crop"
-                                    alt="Kantor dan Suasana Desa Ngadiluwih"
-                                    onError={() => setImgError(true)}
-                                    className="w-full h-full object-cover rounded-2xl group-hover:scale-105 transition-transform duration-500 flex-1"
-                                    loading="lazy"
-                                />
-                            ) : (
-                                /* High-quality offline architectural & village illustration fallback */
-                                <div className="w-full h-full min-h-[260px] rounded-2xl bg-gradient-to-br from-[#EBD9C7] via-[#DFCAAF] to-[#CCA885] p-6 flex flex-col justify-between relative overflow-hidden">
-                                    <div className="absolute -top-12 -right-12 w-48 h-48 rounded-full bg-amber-500/10 blur-2xl pointer-events-none" />
-                                    <div className="flex items-center justify-between text-[#5C3925]">
-                                        <div className="flex items-center gap-2">
-                                            <Building2 className="w-6 h-6 text-[#8E4A1E]" />
-                                            <span className="font-serif font-bold text-sm tracking-wide">Kantor Balai Desa</span>
-                                        </div>
-                                        <Trees className="w-5 h-5 text-[#8E4A1E]/80" />
-                                    </div>
-                                    <div className="space-y-1 relative z-10">
-                                        <span className="text-[10px] uppercase font-bold tracking-widest text-[#8E4A1E]">KABUPATEN KEDIRI</span>
-                                        <h3 className="font-serif font-bold text-2xl text-[#2A1307] leading-tight">
-                                            Pusat Pelayanan Terpadu Warga Ngadiluwih
-                                        </h3>
-                                        <p className="text-xs text-[#5C3925] line-clamp-2">
-                                            Lingkungan asri, sejuk, dan siap memberikan kemudahan akses pelayanan administratif setiap hari kerja.
-                                        </p>
-                                    </div>
-                                </div>
-                            )}
-                            <div className="absolute inset-0 bg-gradient-to-t from-[#3D1E0F]/40 via-transparent to-transparent pointer-events-none rounded-2xl" />
-                        </div>
-
-                        {/* Office Status Pill - Rata Kiri & Kanan */}
-                        <div className="w-full flex items-center justify-between px-6 sm:px-8 py-3 rounded-full bg-[#994F21]/85 border border-[#B36331] text-[#FFF9F3] text-xs sm:text-sm font-medium shadow-md backdrop-blur-sm">
-                            <div className="flex items-center gap-2.5">
-                                <span className="w-2.5 h-2.5 rounded-full bg-emerald-400 animate-pulse shrink-0" />
-                                <span className="font-semibold text-emerald-100">Pelayanan kantor terbuka</span>
-                            </div>
-                            <div className="flex items-center gap-2 text-[#FCE6D4]">
-                                <Clock className="w-4 h-4 opacity-80 shrink-0" />
-                                <span>08.00 - 16.00 WIB</span>
-                            </div>
-                        </div>
-                    </div>
-
+                {/* Status Pelayanan Kantor Balai Desa */}
+                <div className="mt-8 inline-flex flex-wrap items-center justify-center gap-x-4 gap-y-1 px-5 py-2.5 rounded-full bg-black/35 backdrop-blur-md border border-white/20 text-[#FFF8F0] font-sans text-xs sm:text-sm">
+                    <span className="inline-flex items-center gap-2 font-semibold text-emerald-300">
+                        <span className="w-2 h-2 rounded-full bg-emerald-400 animate-pulse" />
+                        Pelayanan Balai Desa Terbuka
+                    </span>
+                    <span className="hidden sm:inline opacity-40">|</span>
+                    <span className="inline-flex items-center gap-1.5 text-[#F3E2D2]">
+                        <Clock className="w-3.5 h-3.5 text-[#F4B886]" />
+                        Senin–Jumat, 08.00–16.00 WIB
+                    </span>
                 </div>
             </div>
         </section>

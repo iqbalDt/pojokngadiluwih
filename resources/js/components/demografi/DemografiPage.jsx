@@ -59,13 +59,13 @@ export default function DemografiPage({ initialData = {} }) {
                         </div>
 
                         {/* Title with italic 'Demografi' */}
-                        <h1 className="font-serif font-extrabold text-3xl sm:text-4xl md:text-5xl lg:text-6xl text-[#2A1307] tracking-tight leading-[1.12] mb-3">
+                        <h1 className="font-serif font-extrabold text-3xl sm:text-4xl md:text-5xl lg:text-6xl text-[#FFFDF9] tracking-tight leading-[1.12] mb-3">
                             Statistik &amp; <span className="italic font-normal">Demografi</span> Desa<br />
                             <span>Pojok Ngadiluwih</span>
                         </h1>
 
                         {/* Subtitle */}
-                        <p className="font-serif text-[#38190C] text-sm sm:text-base leading-relaxed mb-6 max-w-2xl">
+                        <p className="font-sans font-medium text-[#FFF5EA] text-sm sm:text-base leading-relaxed mb-6 max-w-2xl">
                             Visualisasi data kependudukan, sebaran mata pencaharian, komposisi usia, dan wilayah rukun warga secara terbuka dan berkala demi pembangunan desa yang inklusif dan merata.
                         </p>
 
@@ -94,52 +94,52 @@ export default function DemografiPage({ initialData = {} }) {
                         <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-5 lg:gap-6 mt-8 mb-10">
                             {/* Total Penduduk */}
                             <div className="bg-[#EFE1CF] rounded-[24px] p-6 shadow-md border border-[#E2CEB9]">
-                                <span className="block text-[11px] font-serif font-bold uppercase tracking-wider text-[#5C341F]">
+                                <span className="block text-[11px] font-sans font-bold uppercase tracking-wider text-[#5C341F]">
                                     TOTAL PENDUDUK
                                 </span>
-                                <div className="font-serif font-extrabold text-3xl sm:text-4xl text-[#2A1307] my-2 tracking-tight">
+                                <div className="font-sans font-extrabold text-3xl sm:text-4xl text-[#2A1307] my-2 tracking-tight">
                                     6.026
                                 </div>
-                                <span className="text-xs font-serif text-[#6E4F3E]">
+                                <span className="text-xs font-sans text-[#6E4F3E]">
                                     Jiwa Terdata (KK + Anggota)
                                 </span>
                             </div>
 
                             {/* Kepala Keluarga */}
                             <div className="bg-[#EFE1CF] rounded-[24px] p-6 shadow-md border border-[#E2CEB9]">
-                                <span className="block text-[11px] font-serif font-bold uppercase tracking-wider text-[#5C341F]">
+                                <span className="block text-[11px] font-sans font-bold uppercase tracking-wider text-[#5C341F]">
                                     KEPALA KELUARGA
                                 </span>
-                                <div className="font-serif font-extrabold text-3xl sm:text-4xl text-[#2A1307] my-2 tracking-tight">
+                                <div className="font-sans font-extrabold text-3xl sm:text-4xl text-[#2A1307] my-2 tracking-tight">
                                     2.136
                                 </div>
-                                <span className="text-xs font-serif text-[#6E4F3E]">
+                                <span className="text-xs font-sans text-[#6E4F3E]">
                                     1.601 Laki-laki · 535 Perempuan
                                 </span>
                             </div>
 
                             {/* Laki-Laki */}
                             <div className="bg-[#EFE1CF] rounded-[24px] p-6 shadow-md border border-[#E2CEB9]">
-                                <span className="block text-[11px] font-serif font-bold uppercase tracking-wider text-[#5C341F]">
+                                <span className="block text-[11px] font-sans font-bold uppercase tracking-wider text-[#5C341F]">
                                     LAKI-LAKI
                                 </span>
-                                <div className="font-serif font-extrabold text-3xl sm:text-4xl text-[#2A1307] my-2 tracking-tight">
+                                <div className="font-sans font-extrabold text-3xl sm:text-4xl text-[#2A1307] my-2 tracking-tight">
                                     2.991
                                 </div>
-                                <span className="text-xs font-serif text-[#6E4F3E]">
+                                <span className="text-xs font-sans text-[#6E4F3E]">
                                     49,6% Proporsi
                                 </span>
                             </div>
 
                             {/* Perempuan */}
                             <div className="bg-[#EFE1CF] rounded-[24px] p-6 shadow-md border border-[#E2CEB9]">
-                                <span className="block text-[11px] font-serif font-bold uppercase tracking-wider text-[#5C341F]">
+                                <span className="block text-[11px] font-sans font-bold uppercase tracking-wider text-[#5C341F]">
                                     PEREMPUAN
                                 </span>
-                                <div className="font-serif font-extrabold text-3xl sm:text-4xl text-[#2A1307] my-2 tracking-tight">
+                                <div className="font-sans font-extrabold text-3xl sm:text-4xl text-[#2A1307] my-2 tracking-tight">
                                     3.035
                                 </div>
-                                <span className="text-xs font-serif text-[#6E4F3E]">
+                                <span className="text-xs font-sans text-[#6E4F3E]">
                                     50,4% Proporsi
                                 </span>
                             </div>
@@ -163,7 +163,7 @@ export default function DemografiPage({ initialData = {} }) {
                                     />
 
                                     {/* Overlay Badge at bottom */}
-                                    <div className="absolute bottom-3 left-3 bg-[#FAF1E6]/95 backdrop-blur-sm border border-[#D5C0AC] px-3.5 py-1.5 rounded-xl text-xs font-serif text-[#2A1307] flex items-center gap-1.5 shadow-sm pointer-events-none">
+                                    <div className="absolute bottom-3 left-3 bg-[#FAF1E6]/95 backdrop-blur-sm border border-[#D5C0AC] px-3.5 py-1.5 rounded-xl text-xs font-sans text-[#2A1307] flex items-center gap-1.5 shadow-sm pointer-events-none">
                                         <MapPin className="w-3.5 h-3.5 text-[#BD6E37]" />
                                         <span>Peta Administrasi Desa Ngadiluwih, Kab. Kediri</span>
                                     </div>
@@ -180,10 +180,10 @@ export default function DemografiPage({ initialData = {} }) {
                                         <div className="space-y-3">
                                             {dusunList.map((dusun) => (
                                                 <div key={dusun.name} className="bg-[#FAF1E6]/80 border border-[#DFCEB9] rounded-2xl px-4 py-3">
-                                                    <div className="font-serif font-bold text-sm text-[#2A1307]">
+                                                    <div className="font-sans font-bold text-sm text-[#2A1307]">
                                                         {dusun.name}
                                                     </div>
-                                                    <p className="font-serif text-xs text-[#6E4F3E] mt-0.5 leading-relaxed">
+                                                    <p className="font-sans text-xs text-[#6E4F3E] mt-0.5 leading-relaxed">
                                                         {dusun.description}
                                                     </p>
                                                 </div>
@@ -200,13 +200,13 @@ export default function DemografiPage({ initialData = {} }) {
                                         <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
                                             {familyBreakdown.map((item) => (
                                                 <div key={item.label} className="bg-[#FAF1E6]/80 border border-[#DFCEB9] rounded-2xl px-4 py-3">
-                                                    <span className="block text-[11px] font-serif font-semibold text-[#6E4F3E]">
+                                                    <span className="block text-[11px] font-sans font-semibold text-[#6E4F3E]">
                                                         {item.label}
                                                     </span>
-                                                    <div className="font-serif font-extrabold text-xl text-[#2A1307] mt-0.5">
+                                                    <div className="font-sans font-extrabold text-xl text-[#2A1307] mt-0.5">
                                                         {item.total}
                                                     </div>
-                                                    <span className="text-[11px] font-serif text-[#6E4F3E]">
+                                                    <span className="text-[11px] font-sans text-[#6E4F3E]">
                                                         L: {item.male} · P: {item.female}
                                                     </span>
                                                 </div>
@@ -217,18 +217,18 @@ export default function DemografiPage({ initialData = {} }) {
                                     {/* Mata Pencaharian & Pendidikan Dominan */}
                                     <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
                                         <div className="bg-[#FAF1E6]/80 border border-[#DFCEB9] rounded-2xl px-4 py-3">
-                                            <span className="block text-[11px] font-serif font-semibold text-[#6E4F3E]">
+                                            <span className="block text-[11px] font-sans font-semibold text-[#6E4F3E]">
                                                 Mata Pencaharian Terbanyak
                                             </span>
-                                            <div className="font-serif font-bold text-base text-[#2A1307] mt-1">
+                                            <div className="font-sans font-bold text-base text-[#2A1307] mt-1">
                                                 Petani
                                             </div>
                                         </div>
                                         <div className="bg-[#FAF1E6]/80 border border-[#DFCEB9] rounded-2xl px-4 py-3">
-                                            <span className="block text-[11px] font-serif font-semibold text-[#6E4F3E]">
+                                            <span className="block text-[11px] font-sans font-semibold text-[#6E4F3E]">
                                                 Pendidikan Dominan
                                             </span>
-                                            <div className="font-serif font-bold text-base text-[#2A1307] mt-1">
+                                            <div className="font-sans font-bold text-base text-[#2A1307] mt-1">
                                                 SLTA ke Atas
                                             </div>
                                         </div>

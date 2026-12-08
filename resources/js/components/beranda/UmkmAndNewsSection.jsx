@@ -88,7 +88,7 @@ export default function UmkmAndNewsSection({ featuredUmkm = [], latestNews = [],
                                             </div>
 
                                             <div className="flex items-center justify-between pt-1">
-                                                <span className="font-serif font-bold text-[#BD6E37] text-sm sm:text-base">
+                                                <span className="font-sans font-bold text-[#9A4E1D] text-sm sm:text-base">
                                                     {formatPrice(item.price)}
                                                 </span>
 
@@ -112,7 +112,7 @@ export default function UmkmAndNewsSection({ featuredUmkm = [], latestNews = [],
                             <div className="text-center pt-1 pb-0.5">
                                 <a
                                     href={routes.umkmIndex || '/umkm'}
-                                    className="text-xs sm:text-sm font-serif font-semibold text-[#3D1E0F] hover:text-[#BD6E37] transition cursor-pointer"
+                                    className="text-xs sm:text-sm font-sans font-semibold text-[#3D1E0F] hover:text-[#BD6E37] transition cursor-pointer"
                                 >
                                     Lihat semuanya
                                 </a>
@@ -142,7 +142,7 @@ export default function UmkmAndNewsSection({ featuredUmkm = [], latestNews = [],
                                 ) : (
                                     <div className="w-full h-full flex flex-col items-center justify-center bg-gradient-to-tr from-[#DECBBA] to-[#EFE4D6] p-6 text-center text-[#5C3925]">
                                         <Newspaper className="w-12 h-12 text-[#BD6E37] mb-2" />
-                                        <span className="font-serif font-bold text-lg">Berita & Informasi Desa Ngadiluwih</span>
+                                        <span className="font-sans font-bold text-lg">Berita & Informasi Desa Ngadiluwih</span>
                                     </div>
                                 )}
                             </div>

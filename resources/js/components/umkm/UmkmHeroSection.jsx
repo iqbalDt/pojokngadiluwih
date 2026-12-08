@@ -40,13 +40,13 @@ export default function UmkmHeroSection({
                 </div>
 
                 {/* Big Serif Title */}
-                <h1 className="font-serif font-extrabold text-3xl sm:text-4xl md:text-5xl lg:text-6xl text-[#2A1307] tracking-tight leading-[1.12] mb-3">
+                <h1 className="font-serif font-extrabold text-3xl sm:text-4xl md:text-5xl lg:text-6xl text-[#FFFDF9] tracking-tight leading-[1.12] mb-3">
                     Katalog UMKM Desa<br />
                     <span>Ngadiluwih</span>
                 </h1>
 
                 {/* Subtitle */}
-                <p className="font-serif text-[#38190C] text-sm sm:text-base leading-relaxed mb-6 max-w-2xl">
+                <p className="font-sans font-medium text-[#FFF5EA] text-sm sm:text-base leading-relaxed mb-6 max-w-2xl">
                     Dukung produk lokal desa Ngadiluwih. Pesan langsung ke penjual<br className="hidden sm:inline" />
                     via WhatsApp tanpa perantara.
                 </p>
@@ -59,7 +59,7 @@ export default function UmkmHeroSection({
                             value={searchTerm}
                             onChange={(e) => setSearchTerm(e.target.value)}
                             placeholder="Cari produk UMKM......"
-                            className="w-full bg-transparent text-xs sm:text-sm text-[#2A1307] placeholder-[#8C6D58] focus:outline-none pr-10"
+                            className="w-full bg-transparent text-xs sm:text-sm text-[#2A1307] placeholder-[#6E4F3E] focus:outline-none pr-10"
                         />
                         <button
                             type="submit"

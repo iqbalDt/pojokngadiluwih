@@ -125,13 +125,13 @@ export default function GuidesPage({ initialData = {} }) {
                         </div>
 
                         {/* Title */}
-                        <h1 className="font-serif font-extrabold text-3xl sm:text-4xl md:text-5xl lg:text-6xl text-[#2A1307] tracking-tight leading-[1.15] mb-3">
+                        <h1 className="font-serif font-extrabold text-3xl sm:text-4xl md:text-5xl lg:text-6xl text-[#FFFDF9] tracking-tight leading-[1.15] mb-3">
                             Panduan Persyaratan Surat<br />
                             <span className="italic font-bold">Desa Ngadiluwih</span>
                         </h1>
 
                         {/* Subtitle */}
-                        <p className="font-serif text-[#38190C] text-sm sm:text-base leading-relaxed mb-6 max-w-2xl">
+                        <p className="font-sans font-medium text-[#FFF5EA] text-sm sm:text-base leading-relaxed mb-6 max-w-2xl">
                             Ketahui kelengkapan berkas dan alur permohonan surat pengantar administrasi sebelum datang ke Balai Desa Ngadiluwih
                         </p>
 
@@ -144,7 +144,7 @@ export default function GuidesPage({ initialData = {} }) {
                                     value={searchQuery}
                                     onChange={(e) => setSearchQuery(e.target.value)}
                                     placeholder="Cari jenis surat yang diinginkan..."
-                                    className="w-full bg-transparent text-xs sm:text-sm text-[#2A1307] placeholder-[#8C6D58] focus:outline-none"
+                                    className="w-full bg-transparent text-xs sm:text-sm text-[#2A1307] placeholder-[#6E4F3E] focus:outline-none"
                                 />
                             </div>
                         </div>
@@ -167,7 +167,7 @@ export default function GuidesPage({ initialData = {} }) {
                                         </h3>
 
                                         {/* Purpose */}
-                                        <p className="font-serif text-xs text-[#5C341F] leading-relaxed mb-3">
+                                        <p className="font-sans text-xs text-[#5C341F] leading-relaxed mb-3">
                                             {surat.purpose}
                                         </p>
 
@@ -175,12 +175,12 @@ export default function GuidesPage({ initialData = {} }) {
                                         <div className="border-t border-[#D5C0AC] my-3.5" />
 
                                         {/* Requirements Title */}
-                                        <div className="font-serif font-bold text-xs sm:text-sm text-[#2A1307] mb-2.5">
+                                        <div className="font-sans font-bold text-xs sm:text-sm text-[#2A1307] mb-2.5">
                                             Persyaratan :
                                         </div>
 
                                         {/* Numbered Requirements */}
-                                        <ol className="space-y-1.5 font-serif text-xs sm:text-sm text-[#3D1E0F] leading-relaxed">
+                                        <ol className="space-y-1.5 font-sans text-xs sm:text-sm text-[#3D1E0F] leading-relaxed">
                                             {surat.requirements.map((req, idx) => (
                                                 <li key={idx} className="flex items-start gap-2">
                                                     <span className="font-bold text-[#BD6E37] shrink-0">
@@ -197,7 +197,7 @@ export default function GuidesPage({ initialData = {} }) {
 
                         {filteredSurat.length === 0 && (
                             <div className="text-center py-12 bg-[#FAF1E6]/40 rounded-3xl border border-[#E2CEB9]">
-                                <p className="font-serif text-[#2A1307] font-semibold text-base">
+                                <p className="font-sans text-[#2A1307] font-semibold text-base">
                                     Jenis surat "{searchQuery}" tidak ditemukan.
                                 </p>
                                 <p className="text-xs text-[#5C341F] mt-1">
@@ -210,7 +210,7 @@ export default function GuidesPage({ initialData = {} }) {
                         <div className="mt-16 sm:mt-24 bg-[#B5632E]/80 border border-[#D57E44] rounded-[32px] sm:rounded-[36px] p-6 sm:p-10 shadow-[0_16px_40px_-10px_rgba(0,0,0,0.25)]">
                             {/* Pill Header (Rata Kiri, Lebih Panjang, Huruf Tebal & Efek Timbul 3D) */}
                             <div className="flex justify-start mb-8 sm:mb-10">
-                                <div className="inline-flex items-center px-8 sm:px-16 py-3 sm:py-4 rounded-2xl bg-gradient-to-b from-white to-[#F5EBE0] text-[#2A1307] font-serif font-black italic tracking-[0.2em] sm:tracking-[0.28em] text-xs sm:text-base uppercase shadow-[0_8px_20px_-2px_rgba(0,0,0,0.28),0_3px_6px_rgba(0,0,0,0.15)] border-t border-white border-b-2 border-[#D8C1AA]">
+                                <div className="inline-flex items-center px-8 sm:px-16 py-3 sm:py-4 rounded-2xl bg-gradient-to-b from-white to-[#F5EBE0] text-[#2A1307] font-sans font-black italic tracking-[0.2em] sm:tracking-[0.28em] text-xs sm:text-base uppercase shadow-[0_8px_20px_-2px_rgba(0,0,0,0.28),0_3px_6px_rgba(0,0,0,0.15)] border-t border-white border-b-2 border-[#D8C1AA]">
                                     LANGKAH - LANGKAH PENGURUSAN SURAT
                                 </div>
                             </div>
@@ -223,7 +223,7 @@ export default function GuidesPage({ initialData = {} }) {
                                         className="bg-gradient-to-b from-[#562912] to-[#461F0B] rounded-2xl sm:rounded-[26px] p-6 sm:p-8 text-center text-white shadow-[0_12px_28px_-6px_rgba(0,0,0,0.4),0_4px_8px_rgba(0,0,0,0.2)] border-t border-white/20 border-b-2 border-black/50 flex flex-col items-center hover:-translate-y-1 transition-transform duration-300"
                                     >
                                         {/* Number Badge Timbul */}
-                                        <div className="w-12 h-12 rounded-full bg-gradient-to-b from-white to-[#F2E8DC] text-[#461F0B] font-black font-serif text-xl flex items-center justify-center mb-4 shadow-[0_4px_10px_rgba(0,0,0,0.3)] border-b-2 border-[#D5C2B0]">
+                                        <div className="w-12 h-12 rounded-full bg-gradient-to-b from-white to-[#F2E8DC] text-[#461F0B] font-black font-sans text-xl flex items-center justify-center mb-4 shadow-[0_4px_10px_rgba(0,0,0,0.3)] border-b-2 border-[#D5C2B0]">
                                             {stepItem.step}
                                         </div>
 
@@ -233,7 +233,7 @@ export default function GuidesPage({ initialData = {} }) {
                                         </h4>
 
                                         {/* Description */}
-                                        <p className="font-serif text-xs sm:text-sm text-[#F7E5D0] leading-relaxed max-w-xs font-normal">
+                                        <p className="font-sans text-xs sm:text-sm text-[#F7E5D0] leading-relaxed max-w-xs font-normal">
                                             {stepItem.desc}
                                         </p>
                                     </div>

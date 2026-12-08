@@ -43,11 +43,11 @@ export default function PrivacyPage({ initialData = {} }) {
                         </div>
 
                         {/* Title & Subtitle */}
-                        <h1 className="font-serif font-extrabold text-3xl sm:text-4xl md:text-5xl lg:text-6xl text-[#2A1307] dark:text-[#F8F1EB] tracking-tight leading-[1.15] mb-4">
+                        <h1 className="font-serif font-extrabold text-3xl sm:text-4xl md:text-5xl lg:text-6xl text-[#FFFDF9] dark:text-[#F8F1EB] tracking-tight leading-[1.15] mb-4">
                             Kebijakan Privasi Portal<br />
-                            <span className="italic font-bold text-[#38190C] dark:text-[#E08A58]">PojokNgadiluwih</span>
+                            <span className="italic font-bold text-[#FFE8D1] dark:text-[#E08A58]">PojokNgadiluwih</span>
                         </h1>
-                        <p className="font-serif text-[#38190C] dark:text-[#D1C2B8] text-sm sm:text-base leading-relaxed max-w-3xl">
+                        <p className="font-sans font-medium text-[#FFF5EA] dark:text-[#D1C2B8] text-sm sm:text-base leading-relaxed max-w-3xl">
                             Komitmen Pemerintah Desa Ngadiluwih dalam melindungi keamanan data, hak-hak privasi masyarakat, dan kerahasiaan informasi pengguna portal digital desa.
                         </p>
                     </div>

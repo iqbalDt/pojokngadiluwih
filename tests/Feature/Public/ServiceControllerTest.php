@@ -23,9 +23,10 @@ class ServiceControllerTest extends TestCase
                 'nik' => '3506123456789012',
                 'whatsapp' => '+628123456789',
                 'category' => 'Kuliner & Camilan',
-                'dusun' => 'Krajan',
-                'address' => 'RT 01 RW 02, Krajan',
+                'dusun' => 'Ngadiluwih',
+                'address' => 'RT 01 RW 02, Ngadiluwih',
                 'description' => 'Produk makanan olahan warga.',
+                'products' => null,
                 'status' => 'pending',
             ])
             ->andReturn(new Umkm);
@@ -37,8 +38,8 @@ class ServiceControllerTest extends TestCase
             'nik' => '3506123456789012',
             'whatsapp' => '+628123456789',
             'category' => 'Kuliner & Camilan',
-            'dusun' => 'Krajan',
-            'address' => 'RT 01 RW 02, Krajan',
+            'dusun' => 'Ngadiluwih',
+            'address' => 'RT 01 RW 02, Ngadiluwih',
             'description' => 'Produk makanan olahan warga.',
             'status' => 'approved',
         ])
@@ -70,8 +71,8 @@ class ServiceControllerTest extends TestCase
             'nik' => '3506123456789012',
             'whatsapp' => '+628123456789',
             'category' => 'Kuliner & Camilan',
-            'dusun' => 'Krajan',
-            'address' => 'RT 01 RW 02, Krajan',
+            'dusun' => 'Ngadiluwih',
+            'address' => 'RT 01 RW 02, Ngadiluwih',
             'description' => 'Produk makanan dengan foto.',
             'image' => $file,
         ])
@@ -135,7 +136,7 @@ class ServiceControllerTest extends TestCase
             ->with([
                 'name' => 'Warga Contoh',
                 'phone' => '0812 3456-7890',
-                'dusun' => 'Wonorejo',
+                'dusun' => 'Kandang Sapi',
                 'category' => 'Infrastruktur & Jalan',
                 'title' => 'Perbaikan jalan dusun',
                 'message' => 'Mohon jalan di RT 02 segera diperbaiki.',
@@ -147,7 +148,7 @@ class ServiceControllerTest extends TestCase
         $this->post(route('services.feedback.submit'), [
             'name' => 'Warga Contoh',
             'phone' => '0812 3456-7890',
-            'dusun' => 'Wonorejo',
+            'dusun' => 'Kandang Sapi',
             'category' => 'Infrastruktur & Jalan',
             'title' => 'Perbaikan jalan dusun',
             'message' => 'Mohon jalan di RT 02 segera diperbaiki.',

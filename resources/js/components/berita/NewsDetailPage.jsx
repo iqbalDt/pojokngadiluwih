@@ -27,18 +27,18 @@ export default function NewsDetailPage({ initialData = {} }) {
             {/* Main Content Area */}
             <main className="flex-grow w-full py-8 sm:py-12 px-4 sm:px-6 lg:px-8 max-w-4xl mx-auto">
                 {/* Breadcrumbs */}
-                <nav className="flex items-center space-x-2 text-xs font-serif text-[#FFF4E8]/80 mb-6">
+                <nav className="flex items-center space-x-2 text-xs font-sans text-[#FDEEE0] font-medium mb-6">
                     <a href={routes.home || '/'} className="hover:text-white transition">Beranda</a>
                     <span className="opacity-60">/</span>
                     <a href={routes.newsIndex || '/berita'} className="hover:text-white transition">Berita</a>
                     <span className="opacity-60">/</span>
-                    <span className="text-white font-semibold truncate">{news.title || 'Detail Berita'}</span>
+                    <span className="text-[#FFFDF9] font-bold truncate">{news.title || 'Detail Berita'}</span>
                 </nav>
 
                 {/* Article Card with Cream/Biscuit Background */}
                 <article className="bg-[#FAF4ED] dark:bg-[#18120D] rounded-3xl border border-[#EADBCC] dark:border-[#2A1E17] shadow-xl overflow-hidden p-6 sm:p-10 transition-colors">
                     {/* Meta Header */}
-                    <div className="flex flex-wrap items-center gap-2.5 sm:gap-3 text-xs font-serif text-[#765F50] dark:text-[#BCAAA0] mb-4">
+                    <div className="flex flex-wrap items-center gap-2.5 sm:gap-3 text-xs font-sans text-[#765F50] dark:text-[#BCAAA0] mb-4">
                         <span className="px-3 py-1 rounded-full bg-[#2A1307] text-[#FFF4E8] text-[11px] font-bold tracking-wide">
                             {news.category || 'Warta Desa'}
                         </span>
@@ -68,7 +68,7 @@ export default function NewsDetailPage({ initialData = {} }) {
                     </div>
 
                     {/* Headline Title */}
-                    <h1 className="font-serif-title font-bold text-2xl sm:text-4xl text-[#38190C] dark:text-[#F8F1EB] leading-tight mb-6">
+                    <h1 className="font-serif font-bold text-2xl sm:text-4xl text-[#38190C] dark:text-[#F8F1EB] leading-tight mb-6">
                         {news.title}
                     </h1>
 
@@ -84,12 +84,12 @@ export default function NewsDetailPage({ initialData = {} }) {
                     ) : (
                         <div className="my-6 sm:my-8 w-full h-64 sm:h-80 rounded-2xl bg-[#D7A376]/30 dark:bg-[#251B15] border border-[#EADBCC] dark:border-[#2A1E17] flex flex-col items-center justify-center text-center p-6 shadow-inner">
                             <Newspaper className="w-16 h-16 text-[#BD6E37] mb-2 opacity-80" />
-                            <span className="font-serif font-bold text-sm text-[#38190C] dark:text-[#F8F1EB]">Pojok Berita Desa Ngadiluwih</span>
+                            <span className="font-sans font-bold text-sm text-[#38190C] dark:text-[#F8F1EB]">Pojok Berita Desa Ngadiluwih</span>
                         </div>
                     )}
 
                     {/* Article Body Content */}
-                    <div className="font-serif text-[#38190C] dark:text-[#E6D7CD] text-sm sm:text-base leading-relaxed space-y-4 whitespace-pre-line py-2">
+                    <div className="font-sans font-medium text-[#2A1307] dark:text-[#E6D7CD] text-sm sm:text-base leading-relaxed space-y-4 whitespace-pre-line py-2">
                         {news.content}
                     </div>
 
@@ -97,13 +97,13 @@ export default function NewsDetailPage({ initialData = {} }) {
                     <div className="mt-10 pt-6 border-t border-[#EADBCC]/80 dark:border-[#2A1E17] flex flex-col sm:flex-row justify-between items-center gap-4">
                         <a 
                             href={routes.newsIndex || '/berita'} 
-                            className="inline-flex items-center gap-2 px-4 py-2.5 rounded-2xl border border-[#EADBCC] dark:border-[#2A1E17] text-xs font-serif font-semibold text-[#38190C] dark:text-[#F8F1EB] bg-[#F5ECE1] dark:bg-[#221A14] hover:bg-[#EADBCC]/60 transition"
+                            className="inline-flex items-center gap-2 px-4 py-2.5 rounded-2xl border border-[#EADBCC] dark:border-[#2A1E17] text-xs font-sans font-semibold text-[#38190C] dark:text-[#F8F1EB] bg-[#F5ECE1] dark:bg-[#221A14] hover:bg-[#EADBCC]/60 transition"
                         >
                             <ArrowLeft className="w-4 h-4" />
                             <span>Kembali ke Daftar Berita</span>
                         </a>
 
-                        <div className="flex items-center space-x-2 text-xs font-serif text-[#765F50] dark:text-[#BCAAA0]">
+                        <div className="flex items-center space-x-2 text-xs font-sans text-[#765F50] dark:text-[#BCAAA0]">
                             <span>Bagikan:</span>
                             <button 
                                 type="button" 

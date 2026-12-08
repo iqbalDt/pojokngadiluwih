@@ -95,7 +95,7 @@ export default function UmkmGridSection({
                                             {item.category || 'Kuliner'}
                                         </span>
 
-                                        <span className="inline-flex items-center gap-1 text-[11px] font-serif text-[#6E4F3E]">
+                                        <span className="inline-flex items-center gap-1 text-[11px] font-sans text-[#6E4F3E]">
                                             <User className="w-3 h-3 text-[#8C6D58]" />
                                             <span>{item.dusun || 'Dusun Ngadiluwih'}</span>
                                         </span>
@@ -107,7 +107,7 @@ export default function UmkmGridSection({
                                     </h3>
 
                                     {/* Description */}
-                                    <p className="font-serif text-xs text-[#4E3120] leading-relaxed line-clamp-3 mb-2">
+                                    <p className="font-sans text-xs text-[#4E3120] leading-relaxed line-clamp-3 mb-2">
                                         {item.description}
                                     </p>
                                 </div>
@@ -116,7 +116,7 @@ export default function UmkmGridSection({
                                 <div className="pt-3 border-t border-[#E2CEB9]/70">
                                     <a
                                         href={showUrl}
-                                        className="w-full inline-flex items-center justify-center py-2 px-4 rounded-xl bg-[#2A1307] hover:bg-[#3D1E0F] text-white font-serif text-xs font-semibold shadow-xs transition duration-150"
+                                        className="w-full inline-flex items-center justify-center py-2 px-4 rounded-xl bg-[#2A1307] hover:bg-[#3D1E0F] text-white font-sans text-xs font-semibold shadow-xs transition duration-150"
                                     >
                                         <span>Lihat Detail Toko</span>
                                     </a>
@@ -144,7 +144,7 @@ export default function UmkmGridSection({
                             </span>
                         )}
 
-                        <span className="text-xs font-bold text-[#FDEEE0] px-3">
+                        <span className="text-xs font-bold text-[#2A1307] px-3">
                             Halaman {pagination.currentPage} dari {pagination.lastPage}
                         </span>
 

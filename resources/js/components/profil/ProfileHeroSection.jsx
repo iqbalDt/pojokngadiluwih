@@ -15,13 +15,13 @@ export default function ProfileHeroSection() {
                 </div>
 
                 {/* Hero Title */}
-                <h1 className="font-serif text-4xl sm:text-5xl lg:text-6xl xl:text-7xl font-bold text-[#2A1307] tracking-tight leading-[1.15] mb-4">
+                <h1 className="font-serif text-4xl sm:text-5xl lg:text-6xl xl:text-7xl font-bold text-[#FFFDF9] tracking-tight leading-[1.15] mb-4">
                     Profil Desa <br />
                     <span className="italic font-normal text-[#3D1E0F]">Ngadiluwih</span>
                 </h1>
 
                 {/* Subtitle Description */}
-                <p className="font-serif text-[#38190C] text-sm sm:text-base lg:text-lg leading-relaxed max-w-3xl mx-auto">
+                <p className="font-sans font-medium text-[#FFF5EA] text-sm sm:text-base lg:text-lg leading-relaxed max-w-3xl mx-auto">
                     Informasi lengkap visi misi desa, sejarah peta lokasi serta jajaran aparatur Pemerintah di Desa Ngadiluwih, Kecamatan Ngadiluwih, Kabupaten Kediri.
                 </p>
             </div>

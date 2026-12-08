@@ -33,13 +33,13 @@ export default function FeedbackPage({ initialData = {} }) {
                         </div>
 
                         {/* Title */}
-                        <h1 className="font-serif font-extrabold text-3xl sm:text-4xl md:text-5xl lg:text-6xl text-[#2A1307] tracking-tight leading-[1.15] mb-3">
+                        <h1 className="font-serif font-extrabold text-3xl sm:text-4xl md:text-5xl lg:text-6xl text-[#FFFDF9] tracking-tight leading-[1.15] mb-3">
                             Kanal Aspirasi &amp;<br />
                             <span className="italic font-bold">Pengaduan Masyarakat</span>
                         </h1>
 
                         {/* Subtitle */}
-                        <p className="font-serif text-[#38190C] text-sm sm:text-base leading-relaxed max-w-2xl">
+                        <p className="font-sans font-medium text-[#FFF5EA] text-sm sm:text-base leading-relaxed max-w-2xl">
                             Sampaikan usulan pembangunan, aspirasi sosial, maupun laporan kendala fasilitas secara langsung kepada aparatur Desa Ngadiluwih
                         </p>
                     </div>
@@ -50,7 +50,7 @@ export default function FeedbackPage({ initialData = {} }) {
                     <div className="max-w-3xl mx-auto bg-[#EFE1CF] rounded-[32px] p-6 sm:p-10 shadow-xl border border-[#E2CEB9]">
                         {/* Header Pill */}
                         <div className="mb-8">
-                            <span className="inline-block px-6 py-2.5 rounded-full bg-[#BD6E37] text-white font-serif font-bold text-xs sm:text-sm tracking-widest uppercase shadow-sm">
+                            <span className="inline-block px-6 py-2.5 rounded-full bg-[#BD6E37] text-white font-sans font-bold text-xs sm:text-sm tracking-widest uppercase shadow-sm">
                                 FORM PENGISIAN ASPIRASI
                             </span>
                         </div>
@@ -91,7 +91,7 @@ export default function FeedbackPage({ initialData = {} }) {
 
                             {/* Nama Lengkap */}
                             <div>
-                                <label className="block text-[11px] sm:text-xs font-serif font-bold uppercase tracking-wider text-[#2A1307] mb-1.5">
+                                <label className="block text-[11px] sm:text-xs font-sans font-bold uppercase tracking-wider text-[#2A1307] mb-1.5">
                                     NAMA LENGKAP <span className="text-rose-600">*</span>
                                 </label>
                                 <input
@@ -100,13 +100,13 @@ export default function FeedbackPage({ initialData = {} }) {
                                     defaultValue={oldInput.name || ''}
                                     required
                                     placeholder="Nama lengkap sesuai KTP"
-                                    className="w-full px-4 py-2.5 rounded-xl bg-[#DECBB5]/50 border border-[#CBB39C] text-xs text-[#2A1307] placeholder-[#8C6D58] focus:bg-white focus:outline-none focus:border-[#2A1307] transition"
+                                    className="w-full px-4 py-2.5 rounded-xl bg-[#DECBB5]/50 border border-[#CBB39C] text-xs text-[#2A1307] placeholder-[#6E4F3E] focus:bg-white focus:outline-none focus:border-[#2A1307] transition"
                                 />
                             </div>
 
                             {/* Nomor Kontak / WhatsApp */}
                             <div>
-                                <label className="block text-[11px] sm:text-xs font-serif font-bold uppercase tracking-wider text-[#2A1307] mb-1.5">
+                                <label className="block text-[11px] sm:text-xs font-sans font-bold uppercase tracking-wider text-[#2A1307] mb-1.5">
                                     NOMOR KONTAK / WHATSAPP <span className="text-rose-600">*</span>
                                 </label>
                                 <input
@@ -115,14 +115,14 @@ export default function FeedbackPage({ initialData = {} }) {
                                     defaultValue={oldInput.phone || ''}
                                     required
                                     placeholder="08xxxxxxxxxx"
-                                    className="w-full px-4 py-2.5 rounded-xl bg-[#DECBB5]/50 border border-[#CBB39C] text-xs text-[#2A1307] placeholder-[#8C6D58] focus:bg-white focus:outline-none focus:border-[#2A1307] transition"
+                                    className="w-full px-4 py-2.5 rounded-xl bg-[#DECBB5]/50 border border-[#CBB39C] text-xs text-[#2A1307] placeholder-[#6E4F3E] focus:bg-white focus:outline-none focus:border-[#2A1307] transition"
                                 />
                             </div>
 
                             {/* Row: Nama Dusun & Kategori Aspirasi */}
                             <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
                                 <div>
-                                    <label className="block text-[11px] sm:text-xs font-serif font-bold uppercase tracking-wider text-[#2A1307] mb-1.5">
+                                    <label className="block text-[11px] sm:text-xs font-sans font-bold uppercase tracking-wider text-[#2A1307] mb-1.5">
                                         NAMA DUSUN <span className="text-rose-600">*</span>
                                     </label>
                                     <select
@@ -139,7 +139,7 @@ export default function FeedbackPage({ initialData = {} }) {
                                 </div>
 
                                 <div>
-                                    <label className="block text-[11px] sm:text-xs font-serif font-bold uppercase tracking-wider text-[#2A1307] mb-1.5">
+                                    <label className="block text-[11px] sm:text-xs font-sans font-bold uppercase tracking-wider text-[#2A1307] mb-1.5">
                                         KATEGORI ASPIRASI <span className="text-rose-600">*</span>
                                     </label>
                                     <select
@@ -161,7 +161,7 @@ export default function FeedbackPage({ initialData = {} }) {
 
                             {/* Judul Aspirasi / Laporan */}
                             <div>
-                                <label className="block text-[11px] sm:text-xs font-serif font-bold uppercase tracking-wider text-[#2A1307] mb-1.5">
+                                <label className="block text-[11px] sm:text-xs font-sans font-bold uppercase tracking-wider text-[#2A1307] mb-1.5">
                                     JUDUL ASPIRASI / LAPORAN <span className="text-rose-600">*</span>
                                 </label>
                                 <input
@@ -170,13 +170,13 @@ export default function FeedbackPage({ initialData = {} }) {
                                     defaultValue={oldInput.title || ''}
                                     required
                                     placeholder="Contoh: Usulan perbaikan lampu penerangan jalan"
-                                    className="w-full px-4 py-2.5 rounded-xl bg-[#DECBB5]/50 border border-[#CBB39C] text-xs text-[#2A1307] placeholder-[#8C6D58] focus:bg-white focus:outline-none focus:border-[#2A1307] transition"
+                                    className="w-full px-4 py-2.5 rounded-xl bg-[#DECBB5]/50 border border-[#CBB39C] text-xs text-[#2A1307] placeholder-[#6E4F3E] focus:bg-white focus:outline-none focus:border-[#2A1307] transition"
                                 />
                             </div>
 
                             {/* Isi Aspirasi / Laporan */}
                             <div>
-                                <label className="block text-[11px] sm:text-xs font-serif font-bold uppercase tracking-wider text-[#2A1307] mb-1.5">
+                                <label className="block text-[11px] sm:text-xs font-sans font-bold uppercase tracking-wider text-[#2A1307] mb-1.5">
                                     ISI ASPIRASI / LAPORAN <span className="text-rose-600">*</span>
                                 </label>
                                 <textarea
@@ -185,7 +185,7 @@ export default function FeedbackPage({ initialData = {} }) {
                                     defaultValue={oldInput.message || ''}
                                     required
                                     placeholder="Tuliskan secara lengkap kronologi beserta lokasi kejadian..."
-                                    className="w-full px-4 py-2.5 rounded-xl bg-[#DECBB5]/50 border border-[#CBB39C] text-xs text-[#2A1307] placeholder-[#8C6D58] focus:bg-white focus:outline-none focus:border-[#2A1307] transition"
+                                    className="w-full px-4 py-2.5 rounded-xl bg-[#DECBB5]/50 border border-[#CBB39C] text-xs text-[#2A1307] placeholder-[#6E4F3E] focus:bg-white focus:outline-none focus:border-[#2A1307] transition"
                                 />
                             </div>
 
@@ -193,7 +193,7 @@ export default function FeedbackPage({ initialData = {} }) {
                             <div className="pt-3">
                                 <button
                                     type="submit"
-                                    className="w-full py-4 px-6 rounded-2xl bg-[#BD6E37] hover:bg-[#A85B28] text-white font-serif font-bold text-sm tracking-widest uppercase transition duration-200 shadow-md cursor-pointer text-center"
+                                    className="w-full py-4 px-6 rounded-2xl bg-[#BD6E37] hover:bg-[#A85B28] text-white font-sans font-bold text-sm tracking-widest uppercase transition duration-200 shadow-md cursor-pointer text-center"
                                 >
                                     KIRIM ASPIRASI SEKARANG
                                 </button>

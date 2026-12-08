@@ -10,12 +10,9 @@
         'slug' => $umkm->slug ?? '',
         'category' => $umkm->category ?? 'Kuliner & Camilan',
         'dusun' => !empty($umkm->dusun) ? (str_starts_with($umkm->dusun, 'Dusun ') ? str_replace('Dusun ', '', $umkm->dusun) : $umkm->dusun) : 'Ngadiluwih',
-        'owner_name' => $umkm->owner_name ?? '',
-        'address' => $umkm->address ?? '',
         'description' => $umkm->description ?? '',
         'price' => !empty($umkm->price) ? (is_numeric($umkm->price) ? 'Rp. ' . number_format((float)$umkm->price, 0, ',', '.') : $umkm->price) : null,
         'products_list' => $umkm->products_list ?? [],
-        'whatsapp' => $umkm->whatsapp ?? '',
         'whatsapp_order_url' => $umkm->whatsapp_order_url ?? '',
         'image_url' => $umkm->image_url ?? null,
     ];
