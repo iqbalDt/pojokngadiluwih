@@ -151,14 +151,14 @@ export default function DemografiPage({ initialData = {} }) {
                                 Grafik Penduduk
                             </h2>
 
-                            <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-12 items-start">
+                            <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-12 items-stretch">
                                 {/* Left Column: Map Visualizer */}
-                                <div className="lg:col-span-7 rounded-2xl overflow-hidden border border-[#D5C0AC] shadow-inner bg-[#E4D5C3] relative min-h-[360px] sm:min-h-[420px] flex flex-col justify-between">
+                                <div className="lg:col-span-7 rounded-2xl overflow-hidden border border-[#D5C0AC] shadow-inner bg-[#E4D5C3] relative min-h-[360px] sm:min-h-[420px] lg:h-full flex flex-col">
                                     {/* Embedded Map of Ngadiluwih area */}
                                     <iframe
                                         title="Peta Wilayah Ngadiluwih Kediri"
                                         src="https://www.openstreetmap.org/export/embed.html?bbox=111.986980%2C-7.898416%2C111.990980%2C-7.896016&layer=mapnik&marker=-7.897216%2C111.988980"
-                                        className="w-full h-full min-h-[360px] sm:min-h-[420px] border-0"
+                                        className="w-full flex-1 min-h-[360px] sm:min-h-[420px] lg:min-h-0 border-0"
                                         loading="lazy"
                                     />
 

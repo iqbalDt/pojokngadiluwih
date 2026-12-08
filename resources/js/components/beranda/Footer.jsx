@@ -79,7 +79,7 @@ export default function Footer({ routes = {} }) {
                             </a>
                             <div className="flex items-center gap-2.5">
                                 <Clock className="w-4 h-4 text-[#BD6E37] shrink-0" />
-                                <span>Senin - Jumat: 08.00 - 16.00 WIB</span>
+                                <span>Senin - Jumat: 08.00 - 14.00 WIB</span>
                             </div>
                             <a
                                 href="https://wa.me/6282131135556"

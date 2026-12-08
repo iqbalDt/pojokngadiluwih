@@ -1,4 +1,4 @@
-import React from 'react';
+import React, { useEffect, useRef } from 'react';
 
 // Reusable 2-tier Org Card matching Image 3
 function OrgCard({ role, name, className = '', style = {} }) {
@@ -20,6 +20,17 @@ function OrgCard({ role, name, className = '', style = {} }) {
 }
 
 export default function StrukturOrganisasiSection() {
+    const scrollContainerRef = useRef(null);
+
+    useEffect(() => {
+        const container = scrollContainerRef.current;
+        if (!container) return;
+
+        if (container.scrollWidth > container.clientWidth) {
+            container.scrollLeft = (container.scrollWidth - container.clientWidth) / 2;
+        }
+    }, []);
+
     return (
         <section className="bg-[#BD6E37] pb-16 sm:pb-20 lg:pb-24 w-full">
             <div className="w-full px-4 sm:px-8 md:px-12 lg:px-16 xl:px-20">
@@ -32,10 +43,13 @@ export default function StrukturOrganisasiSection() {
                 </div>
 
                 {/* Main Cream Container Card */}
-                <div className="bg-[#EFE1CF] rounded-[28px] sm:rounded-[36px] p-6 sm:p-8 lg:p-12 shadow-sm border border-[#DFCEB9] overflow-x-auto flex justify-center">
-                    
-                    {/* Fixed Coordinate Canvas (1000px x 520px) matching Image 3 */}
-                    <div className="relative w-[1000px] h-[520px] shrink-0 my-2">
+                <div
+                    ref={scrollContainerRef}
+                    className="bg-[#EFE1CF] rounded-[28px] sm:rounded-[36px] shadow-sm border border-[#DFCEB9] overflow-x-auto"
+                >
+                    <div className="w-max min-w-full p-6 sm:p-8 lg:p-12">
+                        {/* Fixed Coordinate Canvas (1000px x 520px) matching Image 3 */}
+                        <div className="relative w-[1000px] h-[520px] mx-auto my-2">
                         
                         {/* 1. EXACT SVG VECTOR LINES IN BACKGROUND */}
                         <svg
@@ -164,6 +178,8 @@ export default function StrukturOrganisasiSection() {
                             className="absolute -translate-x-1/2 -translate-y-1/2"
                             style={{ left: '560px', top: '465px', width: '155px' }}
                         />
+
+                        </div>
 
                     </div>
 

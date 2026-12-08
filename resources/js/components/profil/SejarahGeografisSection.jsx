@@ -60,10 +60,10 @@ export default function SejarahGeografisSection() {
                                 </h3>
 
                                 <div className="space-y-1 text-sm sm:text-base lg:text-lg text-[#38190C] font-normal leading-relaxed">
-                                    <p>Utara: Desa Rembang &amp; Desa Banjarejo</p>
-                                    <p>Timur: Desa Slumbung</p>
-                                    <p>Selatan: Desa Dukuh &amp; Sungai Brantas</p>
-                                    <p>Barat: Kecamatan Mojo</p>
+                                    <p>Utara: Desa Badal dan Desa Rembang</p>
+                                    <p>Timur: Desa Rembang dan Desa Purwokerto</p>
+                                    <p>Selatan: Desa Branggahan dan Desa Bangle</p>
+                                    <p>Barat: Sungai Brantas</p>
                                 </div>
                             </div>
 

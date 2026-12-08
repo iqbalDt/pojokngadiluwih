@@ -217,7 +217,7 @@ export default function PrivacyPage({ initialData = {} }) {
                                         <Clock className="w-4 h-4 text-[#BD6E37] dark:text-[#E08A58] shrink-0 mt-0.5" />
                                         <div className="text-xs text-[#543828] dark:text-[#C7B6A8]">
                                             <span className="font-semibold block text-[#38190C] dark:text-[#F8F1EB]">Jam Operasional:</span>
-                                            Senin - Jumat, 08.00 - 16.00 WIB
+                                            Senin - Jumat, 08.00 - 14.00 WIB
                                         </div>
                                     </div>
 

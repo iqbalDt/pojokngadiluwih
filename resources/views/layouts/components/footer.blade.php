@@ -48,7 +48,7 @@
                             Jl. Raya Ngadiluwih, Kec. Ngadiluwih, Kab. Kediri, Jawa Timur 64171
                         </a>
                     </p>
-                    <p><span class="font-semibold text-slate-300">Jam Layanan:</span> Senin - Jumat (08.00 - 16.00 WIB)</p>
+                    <p><span class="font-semibold text-slate-300">Jam Layanan:</span> Senin - Jumat (08.00 - 14.00 WIB)</p>
                     <p><span class="font-semibold text-slate-300">Email:</span> pemdes@ngadiluwih.desa.id</p>
                     <p>
                         <span class="font-semibold text-slate-300">WhatsApp:</span>

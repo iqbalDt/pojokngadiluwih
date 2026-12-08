@@ -126,7 +126,7 @@ export default function HeroSection({ routes = {} }) {
                     <span className="hidden sm:inline opacity-40">|</span>
                     <span className="inline-flex items-center gap-1.5 text-[#F3E2D2]">
                         <Clock className="w-3.5 h-3.5 text-[#F4B886]" />
-                        Senin–Jumat, 08.00–16.00 WIB
+                        Senin–Jumat, 08.00–14.00 WIB
                     </span>
                 </div>
             </div>

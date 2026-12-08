@@ -306,7 +306,7 @@ class FirebaseService
         $latestNews = collect($raw['newsRows'])
             ->map(fn (array $row) => $this->hydrateNews($row['id'], $row['data']))
             ->sortByDesc(fn ($item) => $item->published_at ? $item->published_at->timestamp : 0)
-            ->take(3)
+            ->take(4)
             ->values();
 
         $featuredUmkm = collect($raw['umkmRows'])
