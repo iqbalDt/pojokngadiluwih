@@ -137,13 +137,13 @@ export default function AgendaAndStatsSection({ agendas = [], routes = {} }) {
             <div className="w-full px-4 sm:px-8 md:px-12 lg:px-16 xl:px-20">
                 <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-12 xl:gap-14 items-stretch">
 
-                    {/* Kolom Kiri: Agenda Terkini (Kalender Interaktif + Daftar Agenda) */}
+                    {/* Kolom Kiri: Kalender Interaktif Agenda Terkini */}
                     <div
-                        className="lg:col-span-6 bg-white rounded-3xl p-6 sm:p-8 shadow-sm border border-[#E5D7C6] flex flex-col justify-between gap-6"
+                        className="lg:col-span-6 bg-[#FFFDF9] rounded-3xl p-6 sm:p-8 shadow-sm border border-[#E4D5C5] flex flex-col justify-between"
                         onTouchStart={handleTouchStart}
                         onTouchEnd={handleTouchEnd}
                     >
-                        <div>
+                        <div className="flex-1 flex flex-col">
                             <div className="flex items-center justify-between gap-2 mb-1">
                                 <h2 className="font-serif text-2xl sm:text-3xl font-bold text-[#2A1307]">
                                     Agenda <span className="text-[#BD6E37]">Terkini</span>
@@ -153,12 +153,12 @@ export default function AgendaAndStatsSection({ agendas = [], routes = {} }) {
                                     Klik tanggal bertanda
                                 </span>
                             </div>
-                            <p className="font-sans text-xs sm:text-sm text-[#5C4233] mb-5">
+                            <p className="font-sans text-xs sm:text-sm text-[#5C4233] mb-6">
                                 Jadwal kegiatan warga, pelayanan desa, dan bazar UMKM bulan {monthNames[month]} {year}.
                             </p>
 
                             {/* Header Bulan */}
-                            <div className="flex items-center justify-between bg-[#F8F3EC] rounded-2xl px-3 sm:px-4 py-2.5 mb-4 border border-[#E6D7C5] select-none">
+                            <div className="flex items-center justify-between bg-[#F8F3EC] rounded-2xl px-3 sm:px-4 py-3 mb-5 border border-[#E6D7C5] select-none">
                                 <button
                                     type="button"
                                     onClick={prevMonth}
@@ -185,11 +185,11 @@ export default function AgendaAndStatsSection({ agendas = [], routes = {} }) {
                             </div>
 
                             {/* Grid Kalender */}
-                            <div className="grid grid-cols-7 gap-1 sm:gap-1.5 text-center mb-5 font-sans">
+                            <div className="grid grid-cols-7 gap-2 sm:gap-3 text-center font-sans flex-1 content-evenly">
                                 {dayHeaders.map((dh, idx) => (
                                     <div
                                         key={idx}
-                                        className={`text-xs font-semibold py-1.5 ${
+                                        className={`text-xs sm:text-sm font-semibold py-2 ${
                                             idx === 6 ? 'text-red-700 font-bold' : 'text-[#5C4233]'
                                         }`}
                                     >
@@ -220,7 +220,7 @@ export default function AgendaAndStatsSection({ agendas = [], routes = {} }) {
                                             disabled={!cell.currentMonth || !hasAgenda}
                                             onClick={() => hasAgenda && setSelectedDay(cell.day)}
                                             title={hasAgenda ? cell.agendas.map((a) => `${a.title} (${a.time})`).join(' • ') : undefined}
-                                            className={`relative py-2 text-xs sm:text-sm font-medium rounded-xl flex items-center justify-center transition select-none ${cellStyle} ${
+                                            className={`relative py-3.5 sm:py-4 text-sm sm:text-base font-medium rounded-xl flex items-center justify-center transition select-none ${cellStyle} ${
                                                 hasAgenda ? 'cursor-pointer' : 'cursor-default'
                                             } ${
                                                 cell.isToday && !hasAgenda
@@ -235,7 +235,7 @@ export default function AgendaAndStatsSection({ agendas = [], routes = {} }) {
                                             <span>{cell.day}</span>
                                             {cell.isToday && (
                                                 <span
-                                                    className={`absolute bottom-0.5 w-1 h-1 rounded-full ${
+                                                    className={`absolute bottom-1.5 w-1.5 h-1.5 rounded-full ${
                                                         hasAgenda ? 'bg-white' : (isSunday ? 'bg-red-600' : 'bg-[#BD6E37]')
                                                     }`}
                                                 />
@@ -246,87 +246,25 @@ export default function AgendaAndStatsSection({ agendas = [], routes = {} }) {
                             </div>
                         </div>
 
-                        {/* Detail Agenda Terpilih + Daftar Ringkas Agenda */}
-                        {monthAgendas.length > 0 ? (
-                            <div className="space-y-3">
-                                <div className="space-y-2.5">
-                                    {selectedDayAgendas.map((item) => (
-                                        <div key={item.id} className="bg-[#FAF4ED] border border-[#E2D0BC] rounded-2xl p-4 sm:p-5 space-y-2">
-                                            <div className="flex items-center justify-between gap-2">
-                                                <span className="px-2.5 py-0.5 rounded-full bg-[#BD6E37] text-white font-sans text-[11px] font-semibold">
-                                                    {item.category}
-                                                </span>
-                                                <span className="font-sans text-xs font-bold text-[#38190C]">
-                                                    {item.day < 10 ? `0${item.day}` : item.day}/{monthNumber}/{year}
-                                                </span>
-                                            </div>
-                                            <h3 className="font-serif text-base sm:text-lg font-bold text-[#2A1307] leading-snug">
-                                                {item.title}
-                                            </h3>
-                                            {item.description && (
-                                                <p className="font-sans text-xs text-[#5C4233] leading-relaxed line-clamp-2">
-                                                    {item.description}
-                                                </p>
-                                            )}
-                                            <div className="flex flex-wrap items-center gap-x-4 gap-y-1 text-xs font-sans text-[#4E3120]">
-                                                <span className="inline-flex items-center gap-1.5">
-                                                    <Clock className="w-3.5 h-3.5 text-[#BD6E37]" />
-                                                    {item.time}
-                                                </span>
-                                                <span className="inline-flex items-center gap-1.5">
-                                                    <MapPin className="w-3.5 h-3.5 text-[#BD6E37]" />
-                                                    {item.location}
-                                                </span>
-                                            </div>
-                                        </div>
-                                    ))}
-                                </div>
-
-                                {/* Daftar Cepat Agenda Bulan Ini */}
-                                <div className="grid grid-cols-1 sm:grid-cols-2 gap-2">
-                                    {monthAgendas.map((item) => {
-                                        const active = item.day === effectiveSelectedDay;
-                                        return (
-                                            <button
-                                                key={item.id}
-                                                type="button"
-                                                onClick={() => setSelectedDay(item.day)}
-                                                className={`text-left px-3.5 py-2.5 rounded-xl border transition cursor-pointer font-sans flex items-center gap-2.5 ${
-                                                    active
-                                                        ? 'bg-[#38190C] border-[#38190C] text-white shadow-sm'
-                                                        : 'bg-[#FAF4ED] border-[#E8D8C6] text-[#2A1307] hover:border-[#BD6E37]'
-                                                }`}
-                                            >
-                                                <span
-                                                    className={`w-7 h-7 rounded-lg text-xs font-bold flex items-center justify-center shrink-0 ${
-                                                        active ? 'bg-[#BD6E37] text-white' : 'bg-[#EAD9C5] text-[#2A1307]'
-                                                    }`}
-                                                >
-                                                    {item.day}
-                                                </span>
-                                                <span className="text-xs font-semibold line-clamp-1">
-                                                    {item.title}
-                                                </span>
-                                            </button>
-                                        );
-                                    })}
-                                </div>
+                        {/* Keterangan Warna Tanggal Kalender */}
+                        <div className="mt-6 pt-4 border-t border-[#E6D7C5] flex flex-wrap items-center justify-between gap-3 text-xs font-sans text-[#5C4233]">
+                            <div className="flex flex-wrap items-center gap-4">
+                                <span className="inline-flex items-center gap-1.5">
+                                    <span className="w-2.5 h-2.5 rounded-full bg-[#BD6E37]" />
+                                    Ada Agenda
+                                </span>
+                                <span className="inline-flex items-center gap-1.5">
+                                    <span className="w-2.5 h-2.5 rounded-full bg-[#38190C]" />
+                                    Tanggal Dipilih
+                                </span>
                             </div>
-                        ) : (
-                            <div className="bg-[#FAF4ED] border border-[#E2D0BC] rounded-2xl p-5 text-center space-y-1.5">
-                                <p className="font-serif font-bold text-sm sm:text-base text-[#2A1307]">
-                                    Belum Ada Agenda Terjadwal di {monthNames[month]} {year}
-                                </p>
-                                <p className="font-sans text-xs text-[#5C4233]">
-                                    Agenda kegiatan resmi desa yang ditambahkan oleh admin akan otomatis muncul di kalender ini.
-                                </p>
-                            </div>
-                        )}
+                            <span className="text-[#8C6D58]">Detail tampil di samping kanan</span>
+                        </div>
                     </div>
 
-                    {/* Kolom Kanan: Tentang Website & 4 Statistik Resmi Desa */}
-                    <div className="lg:col-span-6 flex flex-col justify-between h-full gap-6">
-                        <div className="bg-[#FFFDF9] border border-[#E4D5C5] rounded-3xl p-6 sm:p-8 shadow-sm space-y-4">
+                    {/* Kolom Kanan: Tentang Website & Kartu Agenda Desa (Persis Format Gambar) */}
+                    <div className="lg:col-span-6 flex flex-col justify-start gap-4">
+                        <div className="bg-[#FFFDF9] border border-[#E4D5C5] rounded-3xl p-6 sm:p-7 shadow-sm space-y-3.5">
                             <span className="inline-block bg-[#BD6E37] text-white px-4 py-1.5 rounded-full font-sans font-semibold text-xs uppercase tracking-wider shadow-xs">
                                 Tentang Portal Desa
                             </span>
@@ -355,55 +293,84 @@ export default function AgendaAndStatsSection({ agendas = [], routes = {} }) {
                             </div>
                         </div>
 
-                        {/* 4 Kartu Statistik Resmi */}
-                        <div className="grid grid-cols-2 gap-4 sm:gap-5">
-                            <div className="bg-[#EFE1CF] rounded-2xl p-5 sm:p-6 text-[#2A1307] shadow-sm border border-[#DFCCB6] flex flex-col justify-between min-h-[120px]">
-                                <span className="font-sans text-[11px] font-bold uppercase tracking-wider text-[#5C341F]">
-                                    Total Penduduk
-                                </span>
-                                <p className="font-serif text-3xl sm:text-4xl font-extrabold text-[#2A1307] my-1.5 tracking-tight">
-                                    6.026
-                                </p>
-                                <span className="font-sans text-xs text-[#4E3120] font-medium">
-                                    Jiwa Terdata
-                                </span>
-                            </div>
+                        {/* Kartu Agenda Desa (Isi & Tampilan Persis Seperti Contoh) */}
+                        <div className="bg-[#FFFDF9] border border-[#E4D5C5] rounded-3xl p-5 sm:p-6 shadow-sm space-y-3">
+                            {monthAgendas.length > 0 ? (
+                                <>
+                                    {/* Detail Agenda Terpilih */}
+                                    <div className="space-y-2.5">
+                                        {selectedDayAgendas.map((item) => (
+                                            <div key={item.id} className="bg-[#FAF4ED] border border-[#E2D0BC] rounded-2xl p-4 sm:p-5 space-y-2">
+                                                <div className="flex items-center justify-between gap-2">
+                                                    <span className="px-3 py-0.5 rounded-full bg-[#BD6E37] text-white font-sans text-[11px] font-semibold">
+                                                        {item.category}
+                                                    </span>
+                                                    <span className="font-sans text-xs font-bold text-[#38190C]">
+                                                        {item.day < 10 ? `0${item.day}` : item.day}/{monthNumber}/{year}
+                                                    </span>
+                                                </div>
+                                                <h3 className="font-serif text-base sm:text-lg font-bold text-[#2A1307] leading-snug">
+                                                    {item.title}
+                                                </h3>
+                                                {item.description && (
+                                                    <p className="font-sans text-xs text-[#5C4233] leading-relaxed line-clamp-2">
+                                                        {item.description}
+                                                    </p>
+                                                )}
+                                                <div className="flex flex-wrap items-center gap-x-4 gap-y-1 text-xs font-sans text-[#4E3120] pt-0.5">
+                                                    <span className="inline-flex items-center gap-1.5">
+                                                        <Clock className="w-3.5 h-3.5 text-[#BD6E37]" />
+                                                        {item.time}
+                                                    </span>
+                                                    <span className="inline-flex items-center gap-1.5">
+                                                        <MapPin className="w-3.5 h-3.5 text-[#BD6E37]" />
+                                                        {item.location}
+                                                    </span>
+                                                </div>
+                                            </div>
+                                        ))}
+                                    </div>
 
-                            <div className="bg-[#EFE1CF] rounded-2xl p-5 sm:p-6 text-[#2A1307] shadow-sm border border-[#DFCCB6] flex flex-col justify-between min-h-[120px]">
-                                <span className="font-sans text-[11px] font-bold uppercase tracking-wider text-[#5C341F]">
-                                    Kepala Keluarga
-                                </span>
-                                <p className="font-serif text-3xl sm:text-4xl font-extrabold text-[#2A1307] my-1.5 tracking-tight">
-                                    2.136
-                                </p>
-                                <span className="font-sans text-xs text-[#4E3120] font-medium">
-                                    KK di 3 Dusun
-                                </span>
-                            </div>
-
-                            <div className="bg-[#EFE1CF] rounded-2xl p-5 sm:p-6 text-[#2A1307] shadow-sm border border-[#DFCCB6] flex flex-col justify-between min-h-[120px]">
-                                <span className="font-sans text-[11px] font-bold uppercase tracking-wider text-[#5C341F]">
-                                    Panduan Surat
-                                </span>
-                                <p className="font-serif text-3xl sm:text-4xl font-extrabold text-[#2A1307] my-1.5 tracking-tight">
-                                    6 Jenis
-                                </p>
-                                <span className="font-sans text-xs text-[#4E3120] font-medium">
-                                    SKU, SKCK, Domisili, dll.
-                                </span>
-                            </div>
-
-                            <div className="bg-[#EFE1CF] rounded-2xl p-5 sm:p-6 text-[#2A1307] shadow-sm border border-[#DFCCB6] flex flex-col justify-between min-h-[120px]">
-                                <span className="font-sans text-[11px] font-bold uppercase tracking-wider text-[#5C341F]">
-                                    Wilayah Dusun
-                                </span>
-                                <p className="font-serif text-3xl sm:text-4xl font-extrabold text-[#2A1307] my-1.5 tracking-tight">
-                                    3 Dusun
-                                </p>
-                                <span className="font-sans text-xs text-[#4E3120] font-medium">
-                                    Ngadiluwih, Ngadiloyo, Kandang Sapi
-                                </span>
-                            </div>
+                                    {/* Daftar Agenda Bulan Ini (Grid 2 Kolom Persis Contoh) */}
+                                    <div className="grid grid-cols-1 sm:grid-cols-2 gap-2">
+                                        {monthAgendas.map((item) => {
+                                            const active = item.day === effectiveSelectedDay;
+                                            return (
+                                                <button
+                                                    key={item.id}
+                                                    type="button"
+                                                    onClick={() => setSelectedDay(item.day)}
+                                                    className={`text-left px-3.5 py-2.5 rounded-xl border transition cursor-pointer font-sans flex items-center gap-2.5 ${
+                                                        active
+                                                            ? 'bg-[#38190C] border-[#38190C] text-white shadow-sm'
+                                                            : 'bg-[#FAF4ED] border-[#E8D8C6] text-[#2A1307] hover:border-[#BD6E37]'
+                                                    }`}
+                                                >
+                                                    <span
+                                                        className={`w-7 h-7 rounded-lg text-xs font-bold flex items-center justify-center shrink-0 ${
+                                                            active ? 'bg-[#BD6E37] text-white' : 'bg-[#EAD9C5] text-[#2A1307]'
+                                                        }`}
+                                                    >
+                                                        {item.day}
+                                                    </span>
+                                                    <span className="text-xs font-semibold line-clamp-1">
+                                                        {item.title}
+                                                    </span>
+                                                </button>
+                                            );
+                                        })}
+                                    </div>
+                                </>
+                            ) : (
+                                <div className="bg-[#FAF4ED] border border-[#E2D0BC] rounded-2xl p-6 text-center space-y-1.5">
+                                    <p className="font-serif font-bold text-sm sm:text-base text-[#2A1307]">
+                                        Belum Ada Agenda Terjadwal di {monthNames[month]} {year}
+                                    </p>
+                                    <p className="font-sans text-xs text-[#5C4233]">
+                                        Agenda kegiatan resmi desa yang ditambahkan oleh admin akan otomatis muncul di kalender dan di sini.
+                                    </p>
+                                </div>
+                            )}
                         </div>
                     </div>
 
