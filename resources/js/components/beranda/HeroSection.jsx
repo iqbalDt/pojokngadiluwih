@@ -31,17 +31,18 @@ export default function HeroSection({ routes = {} }) {
             {/* Background Foto Desa Full-Bleed */}
             {!imgError ? (
                 <img
-                    src="https://images.unsplash.com/photo-1500382017468-9049fed747ef?q=80&w=1600&auto=format&fit=crop"
-                    alt="Pemandangan Alam Desa Ngadiluwih"
+                    src="/images/hero-desa.jpg"
+                    alt="Suasana Desa Ngadiluwih, Kabupaten Kediri"
                     onError={() => setImgError(true)}
-                    className="absolute inset-0 w-full h-full object-cover object-center scale-[1.02] pointer-events-none select-none"
+                    className="absolute inset-0 w-full h-full object-cover object-[center_42%] scale-[1.02] brightness-[0.88] contrast-[1.04] saturate-[1.08] pointer-events-none select-none"
                 />
             ) : (
                 <div className="absolute inset-0 bg-gradient-to-br from-[#5C2E14] via-[#38190C] to-[#1D0D06] pointer-events-none" />
             )}
 
-            {/* Overlay Gelap-Hangat untuk Kontras Teks Optimal */}
-            <div className="absolute inset-0 bg-gradient-to-b from-[#1A0B05]/80 via-[#281207]/70 to-[#180A04]/88 pointer-events-none" />
+            {/* Overlay Hangat Berlapis agar Foto Tetap Cerah & Teks Kontras Nyaman Dibaca */}
+            <div className="absolute inset-0 bg-gradient-to-b from-[#1A0B05]/62 via-[#2A1307]/45 to-[#180A04]/76 pointer-events-none" />
+            <div className="absolute inset-0 bg-[radial-gradient(ellipse_at_center,rgba(26,11,5,0.42)_0%,rgba(26,11,5,0.12)_58%,transparent_100%)] pointer-events-none" />
 
             {/* Konten Terpusat */}
             <div className="relative z-10 w-full max-w-4xl mx-auto px-4 sm:px-8 text-center flex flex-col items-center">
@@ -58,7 +59,7 @@ export default function HeroSection({ routes = {} }) {
                 </h1>
 
                 {/* Subjudul Ringkas (Font Sans Konsisten, Kontras Tinggi) */}
-                <p className="font-sans text-sm sm:text-base lg:text-lg text-[#F5E8DC] leading-relaxed max-w-2xl mb-8">
+                <p className="font-sans text-sm sm:text-base lg:text-lg text-[#F5E8DC] leading-relaxed max-w-2xl mb-8 drop-shadow-sm">
                     Cari panduan surat administrasi, informasi desa, produk UMKM lokal, hingga konsultasi 24 jam bersama Asisten AI dalam satu portal terpadu.
                 </p>
 

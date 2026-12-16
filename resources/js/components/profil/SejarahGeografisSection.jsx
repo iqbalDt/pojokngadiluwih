@@ -24,13 +24,18 @@ export default function SejarahGeografisSection() {
                         <div className="lg:col-span-5 w-full flex justify-center lg:justify-start">
                             <div className="w-full h-[300px] sm:h-[380px] lg:h-[420px] xl:h-[450px] rounded-2xl sm:rounded-3xl border-[6px] border-[#BD6E37] shadow-md overflow-hidden bg-[#BD6E37] relative group">
                                 {!imgError ? (
-                                    <img
-                                        src="https://images.unsplash.com/photo-1500382017468-9049fed747ef?q=80&w=1200&auto=format&fit=crop"
-                                        alt="Lanskap Pertanian dan Sejarah Desa Ngadiluwih"
-                                        onError={() => setImgError(true)}
-                                        className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500"
-                                        loading="lazy"
-                                    />
+                                    <>
+                                        <img
+                                            src="/images/profil-desa.jpg"
+                                            alt="Gerbang dan Lingkungan Balai Desa Ngadiluwih"
+                                            onError={() => setImgError(true)}
+                                            className="w-full h-full object-cover object-center brightness-[0.96] contrast-[1.04] saturate-[1.05] group-hover:scale-105 transition-transform duration-500"
+                                            loading="lazy"
+                                        />
+                                        {/* Layer filter hangat lembut agar langit & warna foto menyatu dengan nuansa kartu */}
+                                        <div className="absolute inset-0 bg-gradient-to-t from-[#2A1307]/35 via-transparent to-[#BD6E37]/12 pointer-events-none" />
+                                        <div className="absolute inset-0 ring-1 ring-inset ring-[#38190C]/15 rounded-[inherit] pointer-events-none" />
+                                    </>
                                 ) : (
                                     /* Image fallback with village sunset tone */
                                     <div className="w-full h-full bg-gradient-to-br from-[#BD6E37] via-[#D58C55] to-[#A85827] flex flex-col items-center justify-center text-white/80 p-6 text-center">
