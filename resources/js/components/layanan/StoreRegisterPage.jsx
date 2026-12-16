@@ -13,33 +13,33 @@ export default function StoreRegisterPage({ initialData = {} }) {
     } = initialData;
 
     return (
-        <div className="min-h-screen bg-[#BD6E37] text-[#2A1307] flex flex-col font-sans selection:bg-[#2A1307] selection:text-white w-full">
+        <div className="min-h-screen bg-[#F5EFE6] text-[#2A1307] flex flex-col font-sans selection:bg-[#BD6E37] selection:text-white w-full">
             {/* Top Navbar with 'services' active and 'store-register' subpage */}
             <Navbar routes={routes} activePage="services" activeSubpage="store-register" />
 
-            <main className="flex-grow w-full bg-[#BD6E37] pb-16 sm:pb-24">
+            <main className="flex-grow w-full bg-[#F5EFE6] pb-16 sm:pb-24">
                 {/* 1. Hero Section */}
                 <section className="w-full pt-8 sm:pt-12 pb-6">
                     <div className="w-full px-4 sm:px-8 md:px-12 lg:px-16 xl:px-20">
                         {/* Pill Tag */}
                         <div className="flex items-center gap-2.5 sm:gap-3 text-xs sm:text-sm font-semibold tracking-wider uppercase mb-5 flex-wrap">
-                            <span className="px-4 py-1.5 rounded-full bg-[#8E4A1E]/80 border border-[#A85B28] text-[#FDEEE0] shadow-sm">
+                            <span className="px-4 py-1.5 rounded-full bg-[#EFE1CF] border border-[#DFCCB6] text-[#5C341F] shadow-xs">
                                 PEMBERDAYAAN UMKM
                             </span>
-                            <span className="text-[#FDEEE0]/60 font-normal">|</span>
-                            <span className="text-[#FDEEE0] tracking-wider">
+                            <span className="text-[#D4C0AA] font-normal">|</span>
+                            <span className="text-[#5C341F] tracking-wider">
                                 KECAMATAN NGADILUWIH, KAB. KEDIRI
                             </span>
                         </div>
 
                         {/* Title */}
-                        <h1 className="font-serif font-extrabold text-3xl sm:text-4xl md:text-5xl lg:text-6xl text-[#FFFDF9] tracking-tight leading-[1.15] mb-3">
+                        <h1 className="font-serif font-extrabold text-3xl sm:text-4xl md:text-5xl lg:text-6xl text-[#2A1307] tracking-tight leading-[1.15] mb-3">
                             Formulir Pendaftaran<br />
-                            <span className="italic font-bold">Toko UMKM Desa</span>
+                            <span className="italic font-semibold text-[#BD6E37]">Toko UMKM Desa</span>
                         </h1>
 
                         {/* Subtitle */}
-                        <p className="font-sans font-medium text-[#FFF5EA] text-sm sm:text-base leading-relaxed max-w-2xl">
+                        <p className="font-sans font-medium text-[#4E3120] text-sm sm:text-base leading-relaxed max-w-2xl">
                             Promosikan usaha anda ke seluruh masyarakat melalui katalog digital PojokNgadiluwih dengan direct order Whatsapp secara gratis
                         </p>
                     </div>
@@ -47,7 +47,7 @@ export default function StoreRegisterPage({ initialData = {} }) {
 
                 {/* 2. Form Section */}
                 <section className="w-full px-4 sm:px-8 md:px-12 lg:px-16 xl:px-20">
-                    <div className="max-w-3xl mx-auto bg-[#EFE1CF] rounded-[32px] p-6 sm:p-10 shadow-xl border border-[#E2CEB9]">
+                    <div className="max-w-3xl mx-auto bg-[#EFE1CF] rounded-[32px] p-6 sm:p-10 shadow-sm border border-[#DFCCB6]">
                         {/* Header Pill */}
                         <div className="mb-8">
                             <span className="inline-block px-6 py-2.5 rounded-full bg-[#BD6E37] text-white font-sans font-bold text-xs sm:text-sm tracking-widest uppercase shadow-sm">
@@ -101,7 +101,7 @@ export default function StoreRegisterPage({ initialData = {} }) {
                                     defaultValue={oldInput.owner_name || ''}
                                     required
                                     placeholder="Nama lengkap sesuai KTP"
-                                    className="w-full px-4 py-2.5 rounded-xl bg-[#DECBB5]/50 border border-[#CBB39C] text-xs text-[#2A1307] placeholder-[#6E4F3E] focus:bg-white focus:outline-none focus:border-[#2A1307] transition"
+                                    className="w-full px-4 py-2.5 rounded-xl bg-[#FFFDF9] border border-[#DFCCB6] text-xs text-[#2A1307] placeholder-[#6E4F3E] focus:bg-white focus:outline-none focus:border-[#2A1307] transition"
                                 />
                             </div>
 
@@ -117,7 +117,7 @@ export default function StoreRegisterPage({ initialData = {} }) {
                                     defaultValue={oldInput.nik || ''}
                                     required
                                     placeholder="16 digit NIK"
-                                    className="w-full px-4 py-2.5 rounded-xl bg-[#DECBB5]/50 border border-[#CBB39C] text-xs text-[#2A1307] placeholder-[#6E4F3E] focus:bg-white focus:outline-none focus:border-[#2A1307] transition"
+                                    className="w-full px-4 py-2.5 rounded-xl bg-[#FFFDF9] border border-[#DFCCB6] text-xs text-[#2A1307] placeholder-[#6E4F3E] focus:bg-white focus:outline-none focus:border-[#2A1307] transition"
                                 />
                             </div>
 
@@ -133,7 +133,7 @@ export default function StoreRegisterPage({ initialData = {} }) {
                                         defaultValue={oldInput.store_name || ''}
                                         required
                                         placeholder="Nama usaha / toko"
-                                        className="w-full px-4 py-2.5 rounded-xl bg-[#DECBB5]/50 border border-[#CBB39C] text-xs text-[#2A1307] placeholder-[#6E4F3E] focus:bg-white focus:outline-none focus:border-[#2A1307] transition"
+                                        className="w-full px-4 py-2.5 rounded-xl bg-[#FFFDF9] border border-[#DFCCB6] text-xs text-[#2A1307] placeholder-[#6E4F3E] focus:bg-white focus:outline-none focus:border-[#2A1307] transition"
                                     />
                                 </div>
 
@@ -145,7 +145,7 @@ export default function StoreRegisterPage({ initialData = {} }) {
                                         name="category"
                                         defaultValue={oldInput.category || ''}
                                         required
-                                        className="w-full px-4 py-2.5 rounded-xl bg-[#DECBB5]/50 border border-[#CBB39C] text-xs text-[#2A1307] focus:bg-white focus:outline-none focus:border-[#2A1307] transition"
+                                        className="w-full px-4 py-2.5 rounded-xl bg-[#FFFDF9] border border-[#DFCCB6] text-xs text-[#2A1307] focus:bg-white focus:outline-none focus:border-[#2A1307] transition"
                                     >
                                         <option value="">Pilih kategori usaha</option>
                                         <option value="Kuliner & Camilan">Kuliner &amp; Camilan</option>
@@ -166,7 +166,7 @@ export default function StoreRegisterPage({ initialData = {} }) {
                                         name="dusun"
                                         defaultValue={oldInput.dusun || ''}
                                         required
-                                        className="w-full px-4 py-2.5 rounded-xl bg-[#DECBB5]/50 border border-[#CBB39C] text-xs text-[#2A1307] focus:bg-white focus:outline-none focus:border-[#2A1307] transition"
+                                        className="w-full px-4 py-2.5 rounded-xl bg-[#FFFDF9] border border-[#DFCCB6] text-xs text-[#2A1307] focus:bg-white focus:outline-none focus:border-[#2A1307] transition"
                                     >
                                         <option value="">Pilih dusun domisili</option>
                                         <option value="Ngadiluwih">Dusun Ngadiluwih</option>
@@ -185,7 +185,7 @@ export default function StoreRegisterPage({ initialData = {} }) {
                                         defaultValue={oldInput.whatsapp || ''}
                                         required
                                         placeholder="08xxxxxxxxxx"
-                                        className="w-full px-4 py-2.5 rounded-xl bg-[#DECBB5]/50 border border-[#CBB39C] text-xs text-[#2A1307] placeholder-[#6E4F3E] focus:bg-white focus:outline-none focus:border-[#2A1307] transition"
+                                        className="w-full px-4 py-2.5 rounded-xl bg-[#FFFDF9] border border-[#DFCCB6] text-xs text-[#2A1307] placeholder-[#6E4F3E] focus:bg-white focus:outline-none focus:border-[#2A1307] transition"
                                     />
                                 </div>
                             </div>
@@ -201,7 +201,7 @@ export default function StoreRegisterPage({ initialData = {} }) {
                                     defaultValue={oldInput.address || ''}
                                     required
                                     placeholder="Contoh: Jl. Mawar RT.02 RW.01"
-                                    className="w-full px-4 py-2.5 rounded-xl bg-[#DECBB5]/50 border border-[#CBB39C] text-xs text-[#2A1307] placeholder-[#6E4F3E] focus:bg-white focus:outline-none focus:border-[#2A1307] transition"
+                                    className="w-full px-4 py-2.5 rounded-xl bg-[#FFFDF9] border border-[#DFCCB6] text-xs text-[#2A1307] placeholder-[#6E4F3E] focus:bg-white focus:outline-none focus:border-[#2A1307] transition"
                                 />
                             </div>
 
@@ -216,7 +216,7 @@ export default function StoreRegisterPage({ initialData = {} }) {
                                     defaultValue={oldInput.description || ''}
                                     required
                                     placeholder="Jelaskan produk apa saja yang Anda jual & kisaran harga"
-                                    className="w-full px-4 py-2.5 rounded-xl bg-[#DECBB5]/50 border border-[#CBB39C] text-xs text-[#2A1307] placeholder-[#6E4F3E] focus:bg-white focus:outline-none focus:border-[#2A1307] transition"
+                                    className="w-full px-4 py-2.5 rounded-xl bg-[#FFFDF9] border border-[#DFCCB6] text-xs text-[#2A1307] placeholder-[#6E4F3E] focus:bg-white focus:outline-none focus:border-[#2A1307] transition"
                                 />
                             </div>
 
@@ -229,7 +229,7 @@ export default function StoreRegisterPage({ initialData = {} }) {
                                     type="file"
                                     name="image"
                                     accept="image/jpeg,image/png,image/jpg,image/webp"
-                                    className="w-full px-4 py-2 rounded-xl bg-[#DECBB5]/50 border border-[#CBB39C] text-xs text-[#2A1307] file:mr-4 file:py-1.5 file:px-3 file:rounded-lg file:border-0 file:text-xs file:font-sans file:font-semibold file:bg-[#BD6E37] file:text-white hover:file:bg-[#A85B28] cursor-pointer transition"
+                                    className="w-full px-4 py-2 rounded-xl bg-[#FFFDF9] border border-[#DFCCB6] text-xs text-[#2A1307] file:mr-4 file:py-1.5 file:px-3 file:rounded-lg file:border-0 file:text-xs file:font-sans file:font-semibold file:bg-[#BD6E37] file:text-white hover:file:bg-[#A85B28] cursor-pointer transition"
                                 />
                                 <p className="text-[11px] text-[#7A5B45] font-sans mt-1">Format: JPG, JPEG, PNG, WEBP. Maksimal 2MB.</p>
                             </div>
@@ -238,7 +238,7 @@ export default function StoreRegisterPage({ initialData = {} }) {
                             <div className="pt-3">
                                 <button
                                     type="submit"
-                                    className="w-full py-4 px-6 rounded-2xl bg-[#BD6E37] hover:bg-[#A85B28] text-white font-sans font-bold text-sm tracking-widest uppercase transition duration-200 shadow-md cursor-pointer text-center"
+                                    className="w-full py-4 px-6 rounded-2xl bg-[#38190C] hover:bg-[#251006] text-white font-sans font-bold text-sm tracking-widest uppercase transition duration-200 shadow-md cursor-pointer text-center"
                                 >
                                     KIRIM PENDAFTARAN SEKARANG
                                 </button>

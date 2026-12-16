@@ -5,14 +5,14 @@ export default function SejarahGeografisSection() {
     const [imgError, setImgError] = useState(false);
 
     return (
-        <section className="bg-[#BD6E37] pb-12 sm:pb-16 lg:pb-20 w-full">
+        <section className="bg-[#F5EFE6] pb-12 sm:pb-16 lg:pb-20 w-full">
             <div className="w-full px-4 sm:px-8 md:px-12 lg:px-16 xl:px-20">
-                {/* Main Cream / Tan Card */}
-                <div className="bg-[#EFE1CF] rounded-[28px] sm:rounded-[36px] p-6 sm:p-8 lg:p-10 xl:p-12 shadow-sm border border-[#DFCEB9]">
+                {/* Main Cream Tan Card */}
+                <div className="bg-[#EFE1CF] rounded-[28px] sm:rounded-[36px] p-6 sm:p-8 lg:p-10 xl:p-12 shadow-sm border border-[#DFCCB6]">
                     
-                    {/* Top Pill Header (Lebar & tegas sesuai panah 1) */}
+                    {/* Top Pill Header */}
                     <div className="mb-6 sm:mb-8">
-                        <span className="inline-block bg-[#BD6E37] text-white px-6 sm:px-8 lg:px-9 py-2.5 sm:py-3 rounded-full font-sans font-bold text-xs sm:text-sm lg:text-base tracking-wider uppercase shadow-sm">
+                        <span className="inline-block bg-[#38190C] text-[#FFF8F0] px-6 sm:px-8 lg:px-9 py-2.5 sm:py-3 rounded-full font-sans font-bold text-xs sm:text-sm lg:text-base tracking-wider uppercase shadow-sm">
                             SEJARAH SINGKAT DESA NGADILUWIH &amp; KONDISI GEOGRAFIS
                         </span>
                     </div>
@@ -20,7 +20,7 @@ export default function SejarahGeografisSection() {
                     {/* Content Grid */}
                     <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-10 xl:gap-12 items-center">
                         
-                        {/* Left Column: Image Container (Proporsional & Lebih Besar sesuai panah 2) */}
+                        {/* Left Column: Image Container */}
                         <div className="lg:col-span-5 w-full flex justify-center lg:justify-start">
                             <div className="w-full h-[300px] sm:h-[380px] lg:h-[420px] xl:h-[450px] rounded-2xl sm:rounded-3xl border-[6px] border-[#BD6E37] shadow-md overflow-hidden bg-[#BD6E37] relative group">
                                 {!imgError ? (

@@ -39,87 +39,87 @@ export default function DemografiPage({ initialData = {} }) {
     ];
 
     return (
-        <div className="min-h-screen bg-[#BD6E37] text-[#2A1307] flex flex-col font-sans selection:bg-[#2A1307] selection:text-white w-full">
+        <div className="min-h-screen bg-[#F5EFE6] text-[#2A1307] flex flex-col font-sans selection:bg-[#BD6E37] selection:text-white w-full">
             {/* Top Navbar with 'demographics' active */}
             <Navbar routes={routes} activePage="demographics" />
 
-            <main className="flex-grow w-full bg-[#BD6E37] pb-16 sm:pb-24">
+            <main className="flex-grow w-full bg-[#F5EFE6] pb-16 sm:pb-24">
                 {/* 1. Hero Section */}
                 <section className="w-full pt-8 sm:pt-12 pb-6">
                     <div className="w-full px-4 sm:px-8 md:px-12 lg:px-16 xl:px-20">
                         {/* Pill Tag */}
                         <div className="flex items-center gap-2.5 sm:gap-3 text-xs sm:text-sm font-semibold tracking-wider uppercase mb-5 flex-wrap">
-                            <span className="px-4 py-1.5 rounded-full bg-[#8E4A1E]/80 border border-[#A85B28] text-[#FDEEE0] shadow-sm">
+                            <span className="px-4 py-1.5 rounded-full bg-[#EFE1CF] border border-[#DFCCB6] text-[#5C341F] shadow-xs">
                                 INFORMASI PUBLIK &amp; WARTA WARGA
                             </span>
-                            <span className="text-[#FDEEE0]/60 font-normal">|</span>
-                            <span className="text-[#FDEEE0] tracking-wider">
+                            <span className="text-[#D4C0AA] font-normal">|</span>
+                            <span className="text-[#5C341F] tracking-wider">
                                 KECAMATAN NGADILUWIH, KAB. KEDIRI
                             </span>
                         </div>
 
                         {/* Title with italic 'Demografi' */}
-                        <h1 className="font-serif font-extrabold text-3xl sm:text-4xl md:text-5xl lg:text-6xl text-[#FFFDF9] tracking-tight leading-[1.12] mb-3">
-                            Statistik &amp; <span className="italic font-normal">Demografi</span> Desa<br />
+                        <h1 className="font-serif font-extrabold text-3xl sm:text-4xl md:text-5xl lg:text-6xl text-[#2A1307] tracking-tight leading-[1.12] mb-3">
+                            Statistik &amp; <span className="italic font-semibold text-[#BD6E37]">Demografi</span> Desa<br />
                             <span>Pojok Ngadiluwih</span>
                         </h1>
 
                         {/* Subtitle */}
-                        <p className="font-sans font-medium text-[#FFF5EA] text-sm sm:text-base leading-relaxed mb-6 max-w-2xl">
+                        <p className="font-sans font-medium text-[#4E3120] text-sm sm:text-base leading-relaxed mb-6 max-w-2xl">
                             Visualisasi data kependudukan, sebaran mata pencaharian, komposisi usia, dan wilayah rukun warga secara terbuka dan berkala demi pembangunan desa yang inklusif dan merata.
                         </p>
 
-                        {/* Meta Badges Row matching exact design in Gambar 1 */}
+                        {/* Meta Badges Row matching Beranda palette */}
                         <div className="flex items-center gap-3 flex-wrap">
                             {/* Badge 1: Semester I 2026 */}
-                            <div className="inline-flex items-center gap-2 px-4 py-2 rounded-full bg-white/20 border border-white/25 text-xs sm:text-[13px] font-sans text-white shadow-sm backdrop-blur-xs">
-                                <BadgeCheck className="w-4 h-4 text-white shrink-0 stroke-[2]" />
+                            <div className="inline-flex items-center gap-2 px-4 py-2 rounded-full bg-[#FFFDF9] border border-[#E4D5C5] text-xs sm:text-[13px] font-sans font-medium text-[#2A1307] shadow-xs">
+                                <BadgeCheck className="w-4 h-4 text-[#BD6E37] shrink-0 stroke-[2]" />
                                 <span>Semester I 2026</span>
                             </div>
 
                             {/* Badge 2: Diperbarui: 15 Oktober 2026 */}
-                            <div className="inline-flex items-center gap-2 px-4 py-2 rounded-full bg-[#52250F]/55 border border-[#7A3E1E]/60 text-xs sm:text-[13px] font-sans text-[#FDEEE0] shadow-sm backdrop-blur-xs">
-                                <RotateCcw className="w-3.5 h-3.5 text-[#FDEEE0] shrink-0 stroke-[2]" />
+                            <div className="inline-flex items-center gap-2 px-4 py-2 rounded-full bg-[#38190C] border border-[#4E2412] text-xs sm:text-[13px] font-sans text-[#FFF8F0] shadow-xs">
+                                <RotateCcw className="w-3.5 h-3.5 text-[#F4B886] shrink-0 stroke-[2]" />
                                 <span>Diperbarui: 15 Oktober 2026</span>
                             </div>
 
                             {/* Badge 3: Validasi Terpusat Balai Desa */}
-                            <div className="inline-flex items-center gap-2 px-4 py-2 rounded-full bg-white/20 border border-white/25 text-xs sm:text-[13px] font-sans text-white shadow-sm backdrop-blur-xs">
-                                <span className="w-2 h-2 rounded-full bg-white shrink-0 inline-block" />
+                            <div className="inline-flex items-center gap-2 px-4 py-2 rounded-full bg-[#FFFDF9] border border-[#E4D5C5] text-xs sm:text-[13px] font-sans font-medium text-[#2A1307] shadow-xs">
+                                <span className="w-2 h-2 rounded-full bg-[#BD6E37] shrink-0 inline-block" />
                                 <span>Validasi Terpusat Balai Desa</span>
                             </div>
                         </div>
 
-                        {/* 2. Key Stats Cards (4 Columns) */}
+                        {/* 2. Key Stats Cards (4 Columns - Variasi Warna Beranda) */}
                         <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-5 lg:gap-6 mt-8 mb-10">
-                            {/* Total Penduduk */}
-                            <div className="bg-[#EFE1CF] rounded-[24px] p-6 shadow-md border border-[#E2CEB9]">
-                                <span className="block text-[11px] font-sans font-bold uppercase tracking-wider text-[#5C341F]">
+                            {/* Total Penduduk - Coklat Tua Eksklusif */}
+                            <div className="bg-[#38190C] rounded-[24px] p-6 shadow-md border border-[#4E2412]">
+                                <span className="block text-[11px] font-sans font-bold uppercase tracking-wider text-[#F4B886]">
                                     TOTAL PENDUDUK
                                 </span>
-                                <div className="font-sans font-extrabold text-3xl sm:text-4xl text-[#2A1307] my-2 tracking-tight">
+                                <div className="font-sans font-extrabold text-3xl sm:text-4xl text-[#FFFDF9] my-2 tracking-tight">
                                     6.026
                                 </div>
-                                <span className="text-xs font-sans text-[#6E4F3E]">
+                                <span className="text-xs font-sans text-[#E8D5C5]">
                                     Jiwa Terdata (KK + Anggota)
                                 </span>
                             </div>
 
-                            {/* Kepala Keluarga */}
-                            <div className="bg-[#EFE1CF] rounded-[24px] p-6 shadow-md border border-[#E2CEB9]">
-                                <span className="block text-[11px] font-sans font-bold uppercase tracking-wider text-[#5C341F]">
+                            {/* Kepala Keluarga - Terracotta Hangat */}
+                            <div className="bg-[#BD6E37] rounded-[24px] p-6 shadow-md border border-[#A35A28]">
+                                <span className="block text-[11px] font-sans font-bold uppercase tracking-wider text-[#FDEEE0]">
                                     KEPALA KELUARGA
                                 </span>
-                                <div className="font-sans font-extrabold text-3xl sm:text-4xl text-[#2A1307] my-2 tracking-tight">
+                                <div className="font-sans font-extrabold text-3xl sm:text-4xl text-[#FFFDF9] my-2 tracking-tight">
                                     2.136
                                 </div>
-                                <span className="text-xs font-sans text-[#6E4F3E]">
+                                <span className="text-xs font-sans text-[#FFF5EA]">
                                     1.601 Laki-laki · 535 Perempuan
                                 </span>
                             </div>
 
-                            {/* Laki-Laki */}
-                            <div className="bg-[#EFE1CF] rounded-[24px] p-6 shadow-md border border-[#E2CEB9]">
+                            {/* Laki-Laki - Krem Tan */}
+                            <div className="bg-[#EFE1CF] rounded-[24px] p-6 shadow-sm border border-[#DFCCB6]">
                                 <span className="block text-[11px] font-sans font-bold uppercase tracking-wider text-[#5C341F]">
                                     LAKI-LAKI
                                 </span>
@@ -131,8 +131,8 @@ export default function DemografiPage({ initialData = {} }) {
                                 </span>
                             </div>
 
-                            {/* Perempuan */}
-                            <div className="bg-[#EFE1CF] rounded-[24px] p-6 shadow-md border border-[#E2CEB9]">
+                            {/* Perempuan - Krem Tan */}
+                            <div className="bg-[#EFE1CF] rounded-[24px] p-6 shadow-sm border border-[#DFCCB6]">
                                 <span className="block text-[11px] font-sans font-bold uppercase tracking-wider text-[#5C341F]">
                                     PEREMPUAN
                                 </span>
@@ -146,7 +146,7 @@ export default function DemografiPage({ initialData = {} }) {
                         </div>
 
                         {/* 3. Main Box: Grafik Penduduk (Map & Progress Bars) */}
-                        <div className="bg-[#EFE1CF] rounded-[32px] p-6 sm:p-8 lg:p-10 shadow-xl border border-[#E2CEB9]">
+                        <div className="bg-[#FFFDF9] rounded-[32px] p-6 sm:p-8 lg:p-10 shadow-sm border border-[#E4D5C5]">
                             <h2 className="font-serif font-bold text-2xl sm:text-3xl text-[#2A1307] mb-8">
                                 Grafik Penduduk
                             </h2>

@@ -43,12 +43,12 @@ export default function BeritaPage({ initialData = {} }) {
     };
 
     return (
-        <div className="min-h-screen bg-[#BD6E37] text-[#2A1307] flex flex-col font-sans selection:bg-[#2A1307] selection:text-white w-full">
+        <div className="min-h-screen bg-[#F5EFE6] text-[#2A1307] flex flex-col font-sans selection:bg-[#BD6E37] selection:text-white w-full">
             {/* Top Navbar with 'news' active */}
             <Navbar routes={routes} activePage="news" />
 
-            {/* Main Content Sections on Terracotta Background */}
-            <main className="flex-grow w-full bg-[#BD6E37]">
+            {/* Main Content Sections on Cream Background matching Beranda */}
+            <main className="flex-grow w-full bg-[#F5EFE6]">
                 {/* 1. Hero Section: Informative Pill, Large Serif Title, Search & Filter Bar */}
                 <NewsHeroSection
                     currentSearch={currentSearch}

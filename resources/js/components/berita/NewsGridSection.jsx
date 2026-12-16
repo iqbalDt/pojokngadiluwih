@@ -48,20 +48,20 @@ export default function NewsGridSection({
     const displayedCount = displayArticles.length;
 
     return (
-        <section className="w-full bg-[#BD6E37] text-[#2A1307] pb-16 sm:pb-24">
+        <section className="w-full bg-[#F5EFE6] text-[#2A1307] pb-16 sm:pb-24">
             <div className="w-full px-4 sm:px-8 md:px-12 lg:px-16 xl:px-20">
                 {/* Section Header Row */}
                 <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-2 mb-6 sm:mb-8">
                     <div>
-                        <span className="text-xs uppercase tracking-widest font-sans font-semibold text-[#FDEEE0] block">
+                        <span className="text-xs uppercase tracking-widest font-sans font-bold text-[#9A4C1B] block">
                             KANAL BERITA TERBARU
                         </span>
-                        <h2 className="font-serif font-bold text-lg sm:text-xl text-[#FFFDF9] mt-0.5">
+                        <h2 className="font-serif font-bold text-xl sm:text-2xl text-[#2A1307] mt-0.5">
                             Kabar &amp; Dinamika Dusun
                         </h2>
                     </div>
 
-                    <div className="text-xs sm:text-sm font-semibold text-[#FDEEE0]">
+                    <div className="text-xs sm:text-sm font-semibold text-[#5C4233]">
                         Menampilkan {displayedCount} dari {totalCount} Warta
                     </div>
                 </div>
@@ -76,18 +76,18 @@ export default function NewsGridSection({
                         return (
                             <article
                                 key={article.id || article.slug || idx}
-                                className="group bg-[#EFE1CF] rounded-[28px] p-5 sm:p-6 shadow-md hover:shadow-xl transition-all duration-300 flex flex-col justify-between border border-[#E2CEB9]"
+                                className="group bg-[#EFE1CF] rounded-[28px] p-5 sm:p-6 shadow-sm hover:shadow-lg transition-all duration-300 flex flex-col justify-between border border-[#DFCCB6]"
                             >
                                 <div>
                                     {/* Top Category Badge */}
                                     <div className="mb-4">
-                                        <span className="inline-block px-3.5 py-1 rounded-full border border-[#D5C0AC] bg-white/70 text-xs font-semibold text-[#5A331E]">
+                                        <span className="inline-block px-3.5 py-1 rounded-full bg-[#38190C] text-xs font-semibold text-[#FFF8F0]">
                                             {article.category || 'Warta'}
                                         </span>
                                     </div>
 
                                     {/* Image Box */}
-                                    <div className="w-full aspect-[16/10] sm:aspect-[4/3] rounded-2xl bg-[#E2D2BE] border border-[#D5C0AC] flex items-center justify-center overflow-hidden mb-5 relative">
+                                    <div className="w-full aspect-[16/10] sm:aspect-[4/3] rounded-2xl bg-[#FAF4ED] border border-[#DFCCB6] flex items-center justify-center overflow-hidden mb-5 relative">
                                         {article.image_url ? (
                                             <img
                                                 src={article.image_url}

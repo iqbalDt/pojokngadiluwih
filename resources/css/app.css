@@ -110,6 +110,10 @@ html.dark .bg-\[\#E4D5C3\],
 html.dark .bg-\[\#E2D2BE\],
 html.dark .bg-\[\#DECBB5\]\/50,
 html.dark .bg-\[\#D7A376\],
+html.dark .bg-\[\#D7A376\]\/60,
+html.dark .bg-\[\#4A2411\]\/70,
+html.dark .bg-\[\#4A2411\]\/85,
+html.dark .bg-\[\#EAD9C5\],
 html.dark .bg-stone-100,
 html.dark .bg-stone-100\/90,
 html.dark .bg-slate-100,
@@ -122,6 +126,11 @@ html.dark .bg-slate-100\/80 {
 /* Elevasi otomatis untuk kartu yang berada DI DALAM kartu lain agar tidak menyatu/nyaru */
 html.dark .bg-\[\#D4A987\] .bg-white,
 html.dark .bg-\[\#EFE1CF\] .bg-white\/70,
+html.dark .bg-\[\#EFE1CF\] .bg-\[\#FFFDF9\],
+html.dark .bg-\[\#EFE1CF\] .bg-\[\#FAF4ED\],
+html.dark .bg-\[\#FFFDF9\] .bg-\[\#FAF4ED\],
+html.dark .bg-\[\#FFFDF9\] .bg-\[\#EFE1CF\],
+html.dark .bg-\[\#BD6E37\] .bg-\[\#FFFDF9\],
 html.dark .bg-\[\#F5EFE6\] .bg-\[\#FAF4ED\],
 html.dark .bg-white .bg-\[\#FAF4ED\],
 html.dark .bg-\[\#FBF4EC\] .bg-\[\#FAF4ED\],
@@ -219,13 +228,19 @@ html.dark .from-white.to-\[\#F2E8DC\] {
 html.dark button.bg-\[\#BD6E37\],
 html.dark a.bg-\[\#BD6E37\],
 html.dark span.bg-\[\#BD6E37\],
-html.dark div.bg-\[\#BD6E37\]:not(.min-h-screen),
+html.dark div.rounded-full.bg-\[\#BD6E37\],
 html.dark button.bg-\[\#C07044\],
 html.dark a.bg-\[\#C07044\],
 html.dark span.bg-\[\#C07044\],
 html.dark button.bg-\[\#C47247\] {
     background-color: #C8753E !important;
     color: #FFFFFF !important;
+}
+
+html.dark div.bg-\[\#BD6E37\]:not(.min-h-screen):not(.rounded-full) {
+    background-color: #2D170C !important;
+    border-color: #6B3C21 !important;
+    color: #FAF3EB !important;
 }
 
 html.dark button.bg-\[\#BD6E37\]:hover,
@@ -241,6 +256,7 @@ html.dark button.bg-\[\#38190C\],
 html.dark button.bg-\[\#3D1E0F\],
 html.dark button.bg-\[\#2B140B\],
 html.dark button.bg-\[\#2A1408\],
+html.dark a.bg-\[\#38190C\],
 html.dark a.bg-\[\#2A1307\],
 html.dark span.bg-\[\#2A1307\],
 html.dark span.bg-\[\#38190C\] {
@@ -253,6 +269,7 @@ html.dark button.bg-\[\#38190C\]:hover,
 html.dark button.bg-\[\#3D1E0F\]:hover,
 html.dark button.bg-\[\#2B140B\]:hover,
 html.dark button.bg-\[\#2A1408\]:hover,
+html.dark a.bg-\[\#38190C\]:hover,
 html.dark a.bg-\[\#2A1307\]:hover {
     background-color: #DC854C !important;
     color: #FFFFFF !important;
@@ -265,6 +282,7 @@ html.dark a.bg-\[\#C07044\] *,
 html.dark a.bg-\[\#BD6E37\] *,
 html.dark button.bg-\[\#38190C\] *,
 html.dark button.bg-\[\#3D1E0F\] *,
+html.dark a.bg-\[\#38190C\] *,
 html.dark a.bg-\[\#2A1307\] * {
     color: #FFFFFF !important;
 }
@@ -275,6 +293,10 @@ html.dark .hover\:bg-\[\#F5ECE1\]:hover,
 html.dark .hover\:bg-\[\#F3E7DA\]:hover,
 html.dark .hover\:bg-\[\#EAE0D3\]:hover,
 html.dark .hover\:bg-\[\#DCBEA5\]:hover,
+html.dark .hover\:bg-\[\#EFE1CF\]:hover,
+html.dark .hover\:bg-\[\#E5D3BF\]:hover,
+html.dark .hover\:bg-\[\#FAF4ED\]:hover,
+html.dark .hover\:bg-\[\#EADBCC\]\/60:hover,
 html.dark .hover\:bg-\[\#F5EFE6\]:hover,
 html.dark .hover\:bg-white:hover,
 html.dark .hover\:bg-white\/40:hover {
@@ -296,6 +318,14 @@ html.dark .border-\[\#EADBCC\],
 html.dark .border-\[\#ECDCCB\],
 html.dark .border-\[\#ECE0D0\],
 html.dark .border-\[\#E2D2BE\],
+html.dark .border-\[\#E2D0BC\],
+html.dark .border-\[\#E6D7C5\],
+html.dark .border-\[\#E6D5C1\],
+html.dark .border-\[\#E8D8C6\],
+html.dark .border-\[\#EAD9C5\],
+html.dark .border-\[\#A35A28\],
+html.dark .border-\[\#4E2412\],
+html.dark .border-\[\#BD6E37\]\/30,
 html.dark .border-\[\#D5C0AC\],
 html.dark .border-\[\#D5C0AD\],
 html.dark .border-\[\#D5C2AF\],
@@ -359,6 +389,7 @@ html.dark .text-\[\#5C4233\],
 html.dark .text-\[\#6E5343\],
 html.dark .text-\[\#6E4F3E\],
 html.dark .text-\[\#765F50\],
+html.dark .text-\[\#7A5E4E\],
 html.dark .text-\[\#7A5B49\],
 html.dark .text-\[\#7B5B49\],
 html.dark .text-\[\#7C5F4D\],
@@ -385,6 +416,7 @@ html.dark .text-\[\#BD6E37\],
 html.dark .text-\[\#C07044\],
 html.dark .text-\[\#C47247\],
 html.dark .text-\[\#B8683B\],
+html.dark .text-\[\#9A4C1B\],
 html.dark .text-\[\#8E4A1E\] {
     color: #EB9A62 !important;
 }

@@ -105,46 +105,46 @@ export default function GuidesPage({ initialData = {} }) {
     });
 
     return (
-        <div className="min-h-screen bg-[#BD6E37] text-[#2A1307] flex flex-col font-sans selection:bg-[#2A1307] selection:text-white w-full">
+        <div className="min-h-screen bg-[#F5EFE6] text-[#2A1307] flex flex-col font-sans selection:bg-[#BD6E37] selection:text-white w-full">
             {/* Top Navbar with 'services' active and 'guides' subpage */}
             <Navbar routes={routes} activePage="services" activeSubpage="guides" />
 
-            <main className="flex-grow w-full bg-[#BD6E37]">
+            <main className="flex-grow w-full bg-[#F5EFE6]">
                 {/* 1. Hero Section */}
                 <section className="w-full pt-8 sm:pt-12 pb-6">
                     <div className="w-full px-4 sm:px-8 md:px-12 lg:px-16 xl:px-20">
                         {/* Pill Tag */}
                         <div className="flex items-center gap-2.5 sm:gap-3 text-xs sm:text-sm font-semibold tracking-wider uppercase mb-5 flex-wrap">
-                            <span className="px-4 py-1.5 rounded-full bg-[#8E4A1E]/80 border border-[#A85B28] text-[#FDEEE0] shadow-sm">
+                            <span className="px-4 py-1.5 rounded-full bg-[#EFE1CF] border border-[#DFCCB6] text-[#5C341F] shadow-xs">
                                 LAYANAN ADMINISTRASI
                             </span>
-                            <span className="text-[#FDEEE0]/60 font-normal">|</span>
-                            <span className="text-[#FDEEE0] tracking-wider">
+                            <span className="text-[#D4C0AA] font-normal">|</span>
+                            <span className="text-[#5C341F] tracking-wider">
                                 KECAMATAN NGADILUWIH, KAB. KEDIRI
                             </span>
                         </div>
 
                         {/* Title */}
-                        <h1 className="font-serif font-extrabold text-3xl sm:text-4xl md:text-5xl lg:text-6xl text-[#FFFDF9] tracking-tight leading-[1.15] mb-3">
+                        <h1 className="font-serif font-extrabold text-3xl sm:text-4xl md:text-5xl lg:text-6xl text-[#2A1307] tracking-tight leading-[1.15] mb-3">
                             Panduan Persyaratan Surat<br />
-                            <span className="italic font-bold">Desa Ngadiluwih</span>
+                            <span className="italic font-semibold text-[#BD6E37]">Desa Ngadiluwih</span>
                         </h1>
 
                         {/* Subtitle */}
-                        <p className="font-sans font-medium text-[#FFF5EA] text-sm sm:text-base leading-relaxed mb-6 max-w-2xl">
+                        <p className="font-sans font-medium text-[#4E3120] text-sm sm:text-base leading-relaxed mb-6 max-w-2xl">
                             Ketahui kelengkapan berkas dan alur permohonan surat pengantar administrasi sebelum datang ke Balai Desa Ngadiluwih
                         </p>
 
                         {/* Search Input Bar */}
                         <div className="w-full max-w-md sm:max-w-lg mb-8">
-                            <div className="relative flex items-center bg-white rounded-full px-4 sm:px-5 py-3 shadow-sm border border-transparent focus-within:border-[#2A1307] transition">
-                                <Search className="w-4 h-4 text-[#8C6D58] shrink-0 mr-3" />
+                            <div className="relative flex items-center bg-[#FFFDF9] rounded-full px-4 sm:px-5 py-3 shadow-sm border border-[#E4D5C5] focus-within:border-[#BD6E37] transition">
+                                <Search className="w-4 h-4 text-[#BD6E37] shrink-0 mr-3" />
                                 <input
                                     type="text"
                                     value={searchQuery}
                                     onChange={(e) => setSearchQuery(e.target.value)}
                                     placeholder="Cari jenis surat yang diinginkan..."
-                                    className="w-full bg-transparent text-xs sm:text-sm text-[#2A1307] placeholder-[#6E4F3E] focus:outline-none"
+                                    className="w-full bg-transparent text-xs sm:text-sm text-[#2A1307] placeholder-[#7A5E4E] focus:outline-none"
                                 />
                             </div>
                         </div>
@@ -158,7 +158,7 @@ export default function GuidesPage({ initialData = {} }) {
                             {filteredSurat.map((surat) => (
                                 <article
                                     key={surat.id}
-                                    className="bg-[#EFE1CF] rounded-[28px] p-6 sm:p-7 shadow-md hover:shadow-xl transition-all duration-300 flex flex-col justify-between border border-[#E2CEB9]"
+                                    className="bg-[#EFE1CF] rounded-[28px] p-6 sm:p-7 shadow-sm hover:shadow-lg transition-all duration-300 flex flex-col justify-between border border-[#DFCCB6]"
                                 >
                                     <div>
                                         {/* Title */}
@@ -206,24 +206,24 @@ export default function GuidesPage({ initialData = {} }) {
                             </div>
                         )}
 
-                        {/* 3. Steps Section (Langkah-Langkah Pengurusan Surat) */}
-                        <div className="mt-16 sm:mt-24 bg-[#B5632E]/80 border border-[#D57E44] rounded-[32px] sm:rounded-[36px] p-6 sm:p-10 shadow-[0_16px_40px_-10px_rgba(0,0,0,0.25)]">
-                            {/* Pill Header (Rata Kiri, Lebih Panjang, Huruf Tebal & Efek Timbul 3D) */}
+                        {/* 3. Steps Section (Langkah-Langkah Pengurusan Surat - Coklat Tua seperti Asisten AI Beranda) */}
+                        <div className="mt-16 sm:mt-24 bg-[#38190C] border border-[#4E2412] rounded-[32px] sm:rounded-[36px] p-6 sm:p-10 shadow-xl">
+                            {/* Pill Header */}
                             <div className="flex justify-start mb-8 sm:mb-10">
-                                <div className="inline-flex items-center px-8 sm:px-16 py-3 sm:py-4 rounded-2xl bg-gradient-to-b from-white to-[#F5EBE0] text-[#2A1307] font-sans font-black italic tracking-[0.2em] sm:tracking-[0.28em] text-xs sm:text-base uppercase shadow-[0_8px_20px_-2px_rgba(0,0,0,0.28),0_3px_6px_rgba(0,0,0,0.15)] border-t border-white border-b-2 border-[#D8C1AA]">
+                                <div className="inline-flex items-center px-6 sm:px-10 py-3 rounded-full bg-[#BD6E37] text-white font-sans font-bold tracking-[0.15em] sm:tracking-[0.2em] text-xs sm:text-sm uppercase shadow-sm">
                                     LANGKAH - LANGKAH PENGURUSAN SURAT
                                 </div>
                             </div>
 
-                            {/* 3 Step Cards dengan Efek Timbul */}
+                            {/* 3 Step Cards */}
                             <div className="grid grid-cols-1 md:grid-cols-3 gap-6 lg:gap-8">
                                 {STEPS.map((stepItem) => (
                                     <div
                                         key={stepItem.step}
-                                        className="bg-gradient-to-b from-[#562912] to-[#461F0B] rounded-2xl sm:rounded-[26px] p-6 sm:p-8 text-center text-white shadow-[0_12px_28px_-6px_rgba(0,0,0,0.4),0_4px_8px_rgba(0,0,0,0.2)] border-t border-white/20 border-b-2 border-black/50 flex flex-col items-center hover:-translate-y-1 transition-transform duration-300"
+                                        className="bg-[#4A2411]/85 rounded-2xl sm:rounded-[26px] p-6 sm:p-8 text-center text-white shadow-md border border-[#BD6E37]/30 flex flex-col items-center hover:-translate-y-1 transition-transform duration-300"
                                     >
-                                        {/* Number Badge Timbul */}
-                                        <div className="w-12 h-12 rounded-full bg-gradient-to-b from-white to-[#F2E8DC] text-[#461F0B] font-black font-sans text-xl flex items-center justify-center mb-4 shadow-[0_4px_10px_rgba(0,0,0,0.3)] border-b-2 border-[#D5C2B0]">
+                                        {/* Number Badge */}
+                                        <div className="w-12 h-12 rounded-full bg-[#BD6E37] text-white font-black font-sans text-xl flex items-center justify-center mb-4 shadow-sm">
                                             {stepItem.step}
                                         </div>
 

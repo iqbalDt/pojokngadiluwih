@@ -43,12 +43,12 @@ export default function UmkmPage({ initialData = {} }) {
     };
 
     return (
-        <div className="min-h-screen bg-[#BD6E37] text-[#2A1307] flex flex-col font-sans selection:bg-[#2A1307] selection:text-white w-full">
+        <div className="min-h-screen bg-[#F5EFE6] text-[#2A1307] flex flex-col font-sans selection:bg-[#BD6E37] selection:text-white w-full">
             {/* Top Navbar with 'umkm' active */}
             <Navbar routes={routes} activePage="umkm" />
 
             {/* Main Content */}
-            <main className="flex-grow w-full bg-[#BD6E37]">
+            <main className="flex-grow w-full bg-[#F5EFE6]">
                 {/* 1. Hero: Breadcrumb, Title, Search, Category Pills */}
                 <UmkmHeroSection
                     currentSearch={currentSearch}

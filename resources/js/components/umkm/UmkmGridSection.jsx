@@ -56,7 +56,7 @@ export default function UmkmGridSection({
     const displayItems = umkms && umkms.length > 0 ? umkms : FALLBACK_UMKM;
 
     return (
-        <section className="w-full bg-[#BD6E37] text-[#2A1307] pb-16 sm:pb-24">
+        <section className="w-full bg-[#F5EFE6] text-[#2A1307] pb-16 sm:pb-24">
             <div className="w-full px-4 sm:px-8 md:px-12 lg:px-16 xl:px-20">
 
                 {/* 4-column responsive grid */}
@@ -72,11 +72,11 @@ export default function UmkmGridSection({
                         return (
                             <article
                                 key={item.id || item.slug || idx}
-                                className="group bg-[#EFE1CF] rounded-[26px] p-4 sm:p-5 shadow-md hover:shadow-xl transition-all duration-300 flex flex-col justify-between border border-[#E2CEB9]"
+                                className="group bg-[#EFE1CF] rounded-[26px] p-4 sm:p-5 shadow-sm hover:shadow-lg transition-all duration-300 flex flex-col justify-between border border-[#DFCCB6]"
                             >
                                 <div>
                                     {/* Image Container with Warm Tan Placeholder */}
-                                    <div className="w-full aspect-[4/3] rounded-2xl bg-[#D7A376] flex items-center justify-center overflow-hidden mb-3.5 relative">
+                                    <div className="w-full aspect-[4/3] rounded-2xl bg-[#D7A376]/60 border border-[#DFCCB6] flex items-center justify-center overflow-hidden mb-3.5 relative">
                                         {item.image_url ? (
                                             <img
                                                 src={item.image_url}

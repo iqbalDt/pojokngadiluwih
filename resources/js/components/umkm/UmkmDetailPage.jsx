@@ -12,28 +12,28 @@ export default function UmkmDetailPage({ initialData = {} }) {
     const waOrderUrl = umkm.whatsapp_order_url || '#';
 
     return (
-        <div className="min-h-screen bg-[#BD6E37] text-[#2A1307] flex flex-col font-sans selection:bg-[#2A1307] selection:text-white w-full">
+        <div className="min-h-screen bg-[#F5EFE6] text-[#2A1307] flex flex-col font-sans selection:bg-[#BD6E37] selection:text-white w-full">
             {/* Top Navbar */}
             <Navbar routes={routes} activePage="umkm" />
 
             {/* Main Content Area */}
             <main className="flex-grow w-full py-8 sm:py-12 px-4 sm:px-6 lg:px-8 max-w-6xl mx-auto">
                 {/* Breadcrumb Navigation */}
-                <nav className="flex items-center space-x-2 text-xs font-sans text-[#FDEEE0] font-medium mb-6">
-                    <a href={routes.home || '/'} className="hover:text-white transition">Beranda</a>
+                <nav className="flex items-center space-x-2 text-xs font-sans text-[#5C4233] font-medium mb-6">
+                    <a href={routes.home || '/'} className="hover:text-[#BD6E37] transition">Beranda</a>
                     <span className="opacity-60">/</span>
-                    <a href={routes.umkmIndex || '/umkm'} className="hover:text-white transition">Katalog UMKM</a>
+                    <a href={routes.umkmIndex || '/umkm'} className="hover:text-[#BD6E37] transition">Katalog UMKM</a>
                     <span className="opacity-60">/</span>
-                    <span className="text-[#FFFDF9] font-bold truncate">{umkm.name || 'Detail Toko'}</span>
+                    <span className="text-[#2A1307] font-bold truncate">{umkm.name || 'Detail Toko'}</span>
                 </nav>
 
                 {/* Main Card */}
-                <div className="bg-[#FAF4ED] dark:bg-[#18120D] rounded-3xl border border-[#EADBCC] dark:border-[#2A1E17] shadow-xl overflow-hidden p-6 sm:p-10 transition-colors">
+                <div className="bg-[#FFFDF9] dark:bg-[#18120D] rounded-3xl border border-[#E4D5C5] dark:border-[#2A1E17] shadow-sm overflow-hidden p-6 sm:p-10 transition-colors">
                     <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-12">
 
                         {/* Left Column: Foto Produk / Toko */}
                         <div className="lg:col-span-5 flex flex-col">
-                            <div className="w-full aspect-[4/3] sm:aspect-square rounded-2xl bg-[#EEDCC8] dark:bg-[#251B15] border border-[#D9C2AA] dark:border-[#3A2B20] overflow-hidden relative shadow-md flex items-center justify-center">
+                            <div className="w-full aspect-[4/3] sm:aspect-square rounded-2xl bg-[#EFE1CF] dark:bg-[#251B15] border border-[#DFCCB6] dark:border-[#3A2B20] overflow-hidden relative shadow-sm flex items-center justify-center">
                                 {umkm.image_url ? (
                                     <img
                                         src={umkm.image_url}

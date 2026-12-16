@@ -32,20 +32,20 @@ export default function StrukturOrganisasiSection() {
     }, []);
 
     return (
-        <section className="bg-[#BD6E37] pb-16 sm:pb-20 lg:pb-24 w-full">
+        <section className="bg-[#F5EFE6] pb-16 sm:pb-20 lg:pb-24 w-full">
             <div className="w-full px-4 sm:px-8 md:px-12 lg:px-16 xl:px-20">
                 {/* Title */}
                 <div className="text-center mb-8 sm:mb-10">
-                    <h2 className="font-serif text-3xl sm:text-4xl lg:text-5xl font-bold text-[#FFFDF9] tracking-tight leading-tight">
+                    <h2 className="font-serif text-3xl sm:text-4xl lg:text-5xl font-bold text-[#2A1307] tracking-tight leading-tight">
                         Struktur Organisasi <br />
-                        <span className="font-normal text-[#FDEEE0]">Pemerintah Desa Ngadiluwih</span>
+                        <span className="font-semibold italic text-[#BD6E37]">Pemerintah Desa Ngadiluwih</span>
                     </h2>
                 </div>
 
                 {/* Main Cream Container Card */}
                 <div
                     ref={scrollContainerRef}
-                    className="bg-[#EFE1CF] rounded-[28px] sm:rounded-[36px] shadow-sm border border-[#DFCEB9] overflow-x-auto"
+                    className="bg-[#EFE1CF] rounded-[28px] sm:rounded-[36px] shadow-sm border border-[#DFCCB6] overflow-x-auto"
                 >
                     <div className="w-max min-w-full p-6 sm:p-8 lg:p-12">
                         {/* Fixed Coordinate Canvas (1000px x 520px) matching Image 3 */}

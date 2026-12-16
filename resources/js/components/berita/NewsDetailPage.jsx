@@ -20,23 +20,23 @@ export default function NewsDetailPage({ initialData = {} }) {
     };
 
     return (
-        <div className="min-h-screen bg-[#BD6E37] text-[#2A1307] flex flex-col font-sans selection:bg-[#2A1307] selection:text-white w-full">
+        <div className="min-h-screen bg-[#F5EFE6] text-[#2A1307] flex flex-col font-sans selection:bg-[#BD6E37] selection:text-white w-full">
             {/* Top Navbar */}
             <Navbar routes={routes} activePage="news" />
 
             {/* Main Content Area */}
             <main className="flex-grow w-full py-8 sm:py-12 px-4 sm:px-6 lg:px-8 max-w-4xl mx-auto">
                 {/* Breadcrumbs */}
-                <nav className="flex items-center space-x-2 text-xs font-sans text-[#FDEEE0] font-medium mb-6">
-                    <a href={routes.home || '/'} className="hover:text-white transition">Beranda</a>
+                <nav className="flex items-center space-x-2 text-xs font-sans text-[#5C4233] font-medium mb-6">
+                    <a href={routes.home || '/'} className="hover:text-[#BD6E37] transition">Beranda</a>
                     <span className="opacity-60">/</span>
-                    <a href={routes.newsIndex || '/berita'} className="hover:text-white transition">Berita</a>
+                    <a href={routes.newsIndex || '/berita'} className="hover:text-[#BD6E37] transition">Berita</a>
                     <span className="opacity-60">/</span>
-                    <span className="text-[#FFFDF9] font-bold truncate">{news.title || 'Detail Berita'}</span>
+                    <span className="text-[#2A1307] font-bold truncate">{news.title || 'Detail Berita'}</span>
                 </nav>
 
-                {/* Article Card with Cream/Biscuit Background */}
-                <article className="bg-[#FAF4ED] dark:bg-[#18120D] rounded-3xl border border-[#EADBCC] dark:border-[#2A1E17] shadow-xl overflow-hidden p-6 sm:p-10 transition-colors">
+                {/* Article Card */}
+                <article className="bg-[#FFFDF9] dark:bg-[#18120D] rounded-3xl border border-[#E4D5C5] dark:border-[#2A1E17] shadow-sm overflow-hidden p-6 sm:p-10 transition-colors">
                     {/* Meta Header */}
                     <div className="flex flex-wrap items-center gap-2.5 sm:gap-3 text-xs font-sans text-[#765F50] dark:text-[#BCAAA0] mb-4">
                         <span className="px-3 py-1 rounded-full bg-[#2A1307] text-[#FFF4E8] text-[11px] font-bold tracking-wide">
